@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Olimed · Schibelgs</title>
+<link rel="icon" href="../capa/imagens/aba-olimed.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<!-- Bibliotecas externas (CDN). Sem internet, a leitura de Excel/PDF e os gráficos ficam indisponíveis; os dados continuam acessíveis. -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+</head>
+<body>
+
+<!-- ícones (linha fina; a cor vem de cada aba) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-painel" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .7 3.2 2.5 3.5 5.4"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.3"/><circle cx="4" cy="12" r="1.3"/><circle cx="4" cy="18" r="1.3"/></symbol>
+  <symbol id="i-backup" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></symbol>
+  <symbol id="i-regras" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-cifrao" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5C16 5 14.3 4.5 12 4.5c-3 0-5 1.4-5 3.6 0 5 10 2.6 10 7.6 0 2.2-2 3.8-5 3.8-2.6 0-4.4-.8-5.3-2.5"/></symbol>
+  <symbol id="i-carteira" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M7 6l9-3 1 3"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h0"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+  <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <!-- ícones das abas, iguais aos da Hipolabor -->
+  <symbol id="t-painel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="t-capsula" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-40 12 12)"/><path d="M9.4 8.9l5.2 6.2"/></symbol>
+  <symbol id="t-hospital" viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14"/><path d="M2 21h20M12 8v6M9 11h6M10 21v-4h4v4"/></symbol>
+  <symbol id="t-estoque" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/></symbol>
+  <symbol id="t-boia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+</svg>
+
+<!-- trava de aba -->
+<div id="abaLock" class="lock hidden"><div class="box">
+  <img class="logo-olimed" alt="Olimed"><h3>O sistema Olimed já está aberto</h3>
+  <p class="muted mt-s">Ele está aberto em outra aba ou janela deste navegador. Use aquela aba para não perder alterações.</p>
+  <button class="btn btn-p w100 mt" id="abaUsar">Usar esta aba</button></div></div>
+
+<!-- PIN -->
+<div id="lock" class="lock hidden"><div class="box">
+  <img class="logo-olimed" alt="Olimed"><h3>Olimed – Gestão Comercial</h3><p class="muted">Digite seu PIN</p>
+  <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN">
+  <button class="btn btn-p w100" id="pinOk">Entrar</button><p id="pinErr" class="txt-err small mt-s"></p></div></div>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="mast-capa" href="../inicio.html" title="Voltar ao início"><svg class="ico"><use href="#i-voltar"/></svg><span>Início</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    <a class="selo" href="#painel" data-ir="painel" title="Painel"><img class="logo-olimed" alt="Olimed Material Hospitalar"><span class="fallback hidden">OLIMED</span></a>
+    <div class="mast-tit"><b>Gestão Comercial</b><small>Representante · SCHIBELGS REPRESENTAÇÕES LTDA</small></div>
+    <span class="spacer"></span>
+    <a href="https://olimed.clictecnologia.com.br/listaPedidos" class="btn-loja" target="_blank" rel="noopener noreferrer" title="Abrir a loja da Olimed (olimed.clictecnologia.com.br) numa aba nova">🛒 Loja Olimed <small>olimed.clictecnologia.com.br ↗</small></a>
+    <div class="row"><button class="chip-btn salvar" id="btnSalvar" type="button" title="Salvar agora no navegador e no arquivo da pasta">💾 Salvar</button><button class="chip-btn" id="pastaChip" type="button">☁️</button><span class="chip c-pri" id="saveState">Banco local</span></div>
+  </div>
+  <nav class="tabs-in" aria-label="Menu principal">
+    <ul class="nav" id="nav">
+      <!-- ordem e ícones no padrão da Hipolabor (07/12/2026); abas próprias da Olimed antes do Backup -->
+      <li><a href="#painel" data-p="painel"><svg class="ico"><use href="#t-painel"/></svg>Painel</a></li>
+      <li><a href="#notas" data-p="notas"><svg class="ico"><use href="#i-caixa"/></svg>Notas Fiscais <i class="badge hidden" id="bNotas"></i></a></li>
+      <li><a href="#comissoes" data-p="comissoes"><svg class="ico"><use href="#i-cifrao"/></svg>Comissões</a></li>
+      <li><a href="#produtos" data-p="produtos"><svg class="ico"><use href="#t-capsula"/></svg>Produtos</a></li>
+      <li><a href="#clientes" data-p="clientes"><svg class="ico"><use href="#t-hospital"/></svg>Clientes</a></li>
+      <li><a href="#relatorio" data-p="relatorio"><svg class="ico"><use href="#i-doc"/></svg>Relatório Olimed <i class="badge hidden" id="bRel"></i></a></li>
+      <li><a href="#relatorios" data-p="relatorios"><svg class="ico"><use href="#i-lista"/></svg>Relatórios</a></li>
+      <li><a href="#config" data-p="config"><svg class="ico"><use href="#i-regras"/></svg>Regras</a></li>
+      <li><a href="#backup" data-p="backup"><svg class="ico"><use href="#t-boia"/></svg>Backup</a></li>
+    </ul>
+    <div class="crumb">Olimed / <b id="crumb">Painel</b></div>
+  </nav>
+</header>
+
+<div class="main">
+  <!-- ===================== PAINEL ===================== -->
+  <section class="page" id="p-painel">
+    <div class="page-h"><div><span class="eyebrow">Painel executivo</span><h1>Painel</h1><p class="sub">Faturamento, recebimentos e comissões da representação Olimed.</p></div>
+      <div class="row"><select id="dPeriodo" aria-label="Período"><option value="12m">Últimos 12 meses</option><option value="ano">Este ano</option><option value="mes">Este mês</option><option value="tudo" selected>Todo o período</option><option value="custom">Personalizado…</option></select>
+        <span id="dCustom" class="row hidden"><input type="date" id="dIni" aria-label="Início"><input type="date" id="dFim" aria-label="Fim"></span></div></div>
+    <div class="grid g4" id="dKpis"></div>
+    <div class="card mt"><div class="card-h"><div><h3>Comissão estimada por mês de recebimento</h3><p>Pelo vencimento de cada parcela: o que o cliente paga num mês, a Olimed paga ao representante no mês seguinte</p></div></div><div class="card-b" id="dPrev"></div></div>
+    <div class="card mt"><div class="card-h"><div><h3>Pontos de atenção</h3><p>O que precisa de conferência agora</p></div></div><div class="card-b" id="dAlertas"></div></div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="card-h"><h3>Vendas por mês</h3></div><div class="card-b chart"><canvas id="gVendas"></canvas></div></div>
+      <div class="card"><div class="card-h"><h3>Recebimentos por mês</h3></div><div class="card-b chart"><canvas id="gReceb"></canvas></div></div>
+      <div class="card"><div class="card-h"><h3>Comissões por mês</h3><p>calculada × reconhecida</p></div><div class="card-b chart"><canvas id="gCom"></canvas></div></div>
+      <div class="card"><div class="card-h"><div><h3>Comissões por faixa</h3><p id="gFaixaNota"></p></div></div><div class="card-b chart"><canvas id="gFaixa"></canvas></div></div>
+    </div>
+    <div class="card mt"><div class="card-h"><h3>Comissões por cliente (reconhecidas)</h3></div><div class="card-b chart alto"><canvas id="gCli"></canvas></div></div>
+  </section>
+
+  <!-- ===================== PRODUTOS ===================== -->
+  <section class="page hidden" id="p-produtos">
+    <div class="page-h"><div><span class="eyebrow">Tabela de preços</span><h1>Produtos</h1><p class="sub">Tabela de preços da Olimed por faixa de comissão (10%, 3%, 2% e 1%). O valor em cada faixa é o <b>preço de venda</b> que dá direito àquele percentual.</p></div>
+      <button class="btn btn-o" id="prodExportar">⬇️ Exportar Excel</button></div>
+    <div class="card"><div class="card-b pt">
+      <div class="drop" id="dropTabela" tabindex="0" role="button"><div class="drop-ic"><svg class="ico"><use href="#i-upload"/></svg></div><b>Clique ou arraste a planilha da tabela de preços (.xlsx)</b><span>Cada importação cria uma nova versão com data de vigência. Nada é apagado.</span></div>
+    </div></div>
+    <div id="prodPrevia"></div>
+    <div class="card mt"><div class="card-h"><div><h3>Cadastro de produtos</h3><p id="prodResumo"></p></div>
+      <div class="row filtros"><input id="prodBusca" type="search" placeholder="🔎 Código ou descrição"><select id="prodSit"><option value="ativo">Ativos</option><option value="fora da tabela">Fora da tabela</option><option value="inativo">Inativos</option><option value="">Todos</option></select>
+      <select id="prodFaixa"><option value="">Todas as faixas</option><option value="10">com preço 10%</option><option value="3">com preço 3%</option><option value="2">com preço 2%</option><option value="1">com preço 1%</option></select></div></div>
+      <div class="tbl-wrap" id="prodLista"></div></div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="card-h"><h3>Histórico de versões da tabela</h3></div><div class="tbl-wrap" id="prodVersoes"></div></div>
+      <div class="card"><div class="card-h"><h3>Produtos sem correspondência</h3></div><div class="card-b" id="prodSemCorresp"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== NOTAS FISCAIS ===================== -->
+  <section class="page hidden" id="p-notas">
+    <div class="page-h"><div><span class="eyebrow">Faturamento</span><h1>Notas Fiscais</h1><p class="sub">Importe os XMLs das NF-e da Olimed. A chave de acesso impede importação duplicada.</p></div></div>
+    <div class="card"><div class="card-b pt">
+      <div class="drop" id="dropNF" tabindex="0" role="button"><div class="drop-ic"><svg class="ico"><use href="#i-upload"/></svg></div><b>Clique ou arraste um ou vários arquivos XML de NF-e</b><span>DANFE em PDF também é aceito (importação simplificada, sem itens)</span></div>
+      <details class="mt"><summary>+ Lançar nota fiscal manualmente (sem XML)</summary>
+        <div class="form-row mt-s">
+          <div class="field"><label>Número *</label><input id="mNum" inputmode="numeric"></div>
+          <div class="field"><label>Série</label><input id="mSerie" value="1"></div>
+          <div class="field"><label>Emissão *</label><input id="mEmis" type="date"></div>
+          <div class="field" style="flex:2"><label>Cliente *</label><input id="mCli"></div>
+          <div class="field"><label>CNPJ</label><input id="mCnpj"></div>
+        </div><div class="form-row">
+          <div class="field"><label>Valor total (R$) *</label><input id="mVal" inputmode="decimal"></div>
+          <div class="field"><label>Pedido</label><input id="mPed"></div>
+          <div class="field"><label>Prazos (dias)</label><input id="mPrazos" placeholder="ex.: 28/35/42"></div>
+          <div class="field fim"><button class="btn btn-p" id="mSalvar">💾 Salvar NF</button></div>
+        </div></details>
+    </div></div>
+    <div id="nfFila"></div>
+    <div class="card mt"><div class="card-h"><h3>Notas fiscais cadastradas</h3>
+      <div class="row filtros"><input id="nfBusca" type="search" placeholder="🔎 NF, cliente, pedido ou chave">
+        <select id="nfFReceb"><option value="">Recebimento: todos</option><option>a vencer</option><option>vencida</option><option>parcial</option><option>recebida</option></select>
+        <select id="nfFCom"><option value="">Comissão: todas</option><option>aguardando recebimento</option><option>não disponibilizada</option><option>reconhecida</option><option>pendente de pagamento</option><option>paga</option><option>divergente</option><option>sem percentual</option></select>
+        <input type="date" id="nfFIni" title="Emissão de"><input type="date" id="nfFFim" title="Emissão até"></div></div>
+      <div class="tbl-wrap" id="nfLista"></div></div>
+  </section>
+
+  <!-- ===================== COMISSÕES ===================== -->
+  <section class="page hidden" id="p-comissoes">
+    <div class="page-h"><div><span class="eyebrow">Apuração</span><h1>Comissões</h1><p class="sub">Comissão por nota fiscal, acompanhada pelos recebimentos — nunca pela simples emissão da NF.</p></div></div>
+    <div class="card"><div class="card-h"><h3>Regra aplicada</h3><a href="#config" class="btn btn-o btn-sm" data-ir="config">⚙️ Alterar regras</a></div><div class="card-b" id="comRegra"></div></div>
+    <div class="card mt"><div class="card-h"><h3>Comissão por nota fiscal</h3>
+      <div class="row filtros"><input id="comBusca" type="search" placeholder="🔎 NF ou cliente"><select id="comSit"><option value="">Todas as situações</option><option>aguardando recebimento</option><option>não disponibilizada</option><option>reconhecida</option><option>pendente de pagamento</option><option>paga</option><option>divergente</option><option>sem percentual</option></select></div></div>
+      <div class="tbl-wrap" id="comLista"></div></div>
+  </section>
+
+  <!-- ===================== RELATÓRIO OFICIAL ===================== -->
+  <section class="page hidden" id="p-relatorio">
+    <div class="page-h"><div><span class="eyebrow">Conciliação</span><h1>Relatório oficial Olimed</h1><p class="sub">Importe o PDF "LINK - Comissões a Pagar Sobre o Período" (WK Radar) ou a versão em Excel. O relatório é guardado como foi emitido e <b>não altera</b> os cálculos do sistema.</p></div></div>
+    <div class="card"><div class="card-b pt">
+      <div class="drop" id="dropRel" tabindex="0" role="button"><div class="drop-ic"><svg class="ico"><use href="#i-upload"/></svg></div><b>Clique ou arraste o relatório de comissões (PDF ou Excel)</b><span>Pode enviar vários meses de uma vez</span></div>
+      <details class="mt"><summary>O PDF não leu? Cole o texto do relatório</summary><textarea id="relTexto" rows="8" class="w100 mono mt-s"></textarea><button class="btn btn-o btn-sm mt-s" id="relLerTexto">Ler texto colado</button></details>
+    </div></div>
+    <div id="relPrevia"></div>
+    <div class="card mt"><div class="card-h"><div><h3>Relatórios importados e conciliação</h3><p>Clique num período para ver os títulos, a situação de cada um e registrar o pagamento recebido.</p></div></div><div id="relLista"></div></div>
+  </section>
+
+  <!-- ===================== CLIENTES ===================== -->
+  <section class="page hidden" id="p-clientes">
+    <div class="page-h"><div><span class="eyebrow">Carteira</span><h1>Clientes</h1><p class="sub">Cadastro criado automaticamente pelas notas fiscais. Abra um cliente para editar contatos e ver o histórico.</p></div><input id="cliBusca" type="search" placeholder="🔎 Nome, cidade ou CNPJ"></div>
+    <div class="card"><div class="tbl-wrap" id="cliLista"></div></div>
+  </section>
+
+  <!-- ===================== RELATÓRIOS ===================== -->
+  <section class="page hidden" id="p-relatorios">
+    <div class="page-h"><div><span class="eyebrow">Exportação</span><h1>Relatórios</h1><p class="sub">Escolha o relatório, aplique os filtros e exporte para Excel ou PDF.</p></div></div>
+    <div class="card"><div class="card-b pt">
+      <div class="form-row">
+        <div class="field" style="flex:2"><label>Relatório</label><select id="rTipo"><option value="parcelas">Comissões por NF e parcela</option><option value="itens">Itens vendidos por faixa</option><option value="titulos">Conciliação relatório Olimed × sistema</option><option value="fechamento">Fechamento mensal de comissões</option></select></div>
+        <div class="field hidden" id="rMesBox"><label>Mês de referência</label><input type="month" id="rMes"></div>
+        <div class="field r-filtro"><label>De</label><input type="date" id="rIni"></div>
+        <div class="field r-filtro"><label>Até</label><input type="date" id="rFim"></div>
+        <div class="field r-filtro" style="flex:2"><label>Cliente</label><input id="rCli" list="dlClientes"></div>
+      </div><div class="form-row r-filtro">
+        <div class="field"><label>Produto (código)</label><input id="rProd" list="dlProdutosRel"></div>
+        <div class="field"><label>Nota fiscal</label><input id="rNF" inputmode="numeric"></div>
+        <div class="field"><label>Faixa</label><select id="rFaixa"><option value="">Todas</option><option value="10">10%</option><option value="3">3%</option><option value="2">2%</option><option value="1">1%</option></select></div>
+        <div class="field"><label>Recebimento</label><select id="rReceb"><option value="">Todos</option><option>a vencer</option><option>vencida</option><option>parcial</option><option>recebida</option></select></div>
+        <div class="field"><label>Comissão</label><select id="rCom"><option value="">Todas</option><option>aguardando recebimento</option><option>não disponibilizada</option><option>reconhecida</option><option>pendente de pagamento</option><option>paga</option><option>divergente</option><option>sem percentual</option></select></div>
+      </div>
+      <div class="row mt-s"><button class="btn btn-o" id="rLimpar">Limpar filtros</button><span class="spacer"></span><button class="btn btn-p" id="rGerar">📑 Gerar relatório</button></div>
+      <datalist id="dlClientes"></datalist><datalist id="dlProdutosRel"></datalist>
+    </div></div>
+    <div id="relResultado"></div>
+  </section>
+
+  <!-- ===================== BACKUP ===================== -->
+  <section class="page hidden" id="p-backup">
+    <div class="page-h"><div><span class="eyebrow">Segurança</span><h1>Backup e segurança dos dados</h1><p class="sub">Os dados ficam no banco local deste navegador. Faça backups e, se possível, ligue a gravação automática numa pasta do OneDrive.</p></div></div>
+    <div class="card"><div class="card-b pt" id="bkInfo"></div></div>
+    <div class="grid g3 mt">
+      <div class="card"><div class="card-h"><div><h3>Backup completo</h3><p>Arquivo .json com verificação de integridade (SHA-256), gravado na pasta "olimed/backups". Fica só o último: o anterior é apagado</p></div></div><div class="card-b row"><button class="btn btn-p" id="bkBaixar">Baixar backup</button><button class="btn btn-o" id="bkRestaurar">Restaurar backup</button></div></div>
+      <div class="card"><div class="card-h"><div><h3>Exportar dados</h3><p>JSON legível ou todas as tabelas em Excel</p></div></div><div class="card-b row"><button class="btn btn-o" id="bkJSON">Exportar JSON</button><button class="btn btn-o" id="bkExcel">Exportar Excel</button></div></div>
+      <div class="card"><div class="card-h"><div><h3>Pasta automática</h3><p>Grava "olimed_dados.json" a cada alteração (Chrome/Edge)</p></div></div><div class="card-b row"><button class="btn btn-o" id="bkPasta">Escolher pasta</button><button class="btn btn-o" id="bkSincronizar">Gravar agora</button></div></div>
+    </div>
+    <div class="card mt"><div class="card-h"><div><h3>Histórico de alterações importantes</h3><p>Importações, edições, exclusões, restaurações e mudanças de regra (últimas 300)</p></div></div><div class="tbl-wrap" id="bkHistorico" style="max-height:420px"></div></div>
+  </section>
+
+  <!-- ===================== REGRAS ===================== -->
+  <section class="page hidden" id="p-config">
+    <div class="page-h"><div><span class="eyebrow">Configuração</span><h1>Regras de cálculo</h1><p class="sub">Itens que dependem de confirmação da Olimed estão sinalizados. Alterações ficam registradas no histórico.</p></div></div>
+    <div class="grid g2">
+      <div class="card"><div class="card-h"><div><h3>Rateio em recebimento parcial</h3><p>Como a comissão é reconhecida quando o cliente paga só parte</p></div></div><div class="card-b">
+        <div class="field"><label>Regra</label><select id="cfRateio"><option value="proporcional">Proporcional ao valor recebido (comissão da NF × recebido ÷ total da NF)</option><option value="quitacao">Somente quando a parcela é quitada integralmente</option></select></div>
+        <div class="alert a-inf small mt-s">No relatório de nov/2026 a NF 126284 (2 parcelas de R$ 13.800,00) gerou R$ 414,00 em cada parcela (3,00%), o que é compatível com o rateio proporcional. Como o relatório não detalha produtos, a regra deve ser <b>confirmada com a Olimed</b>.</div>
+        <label class="check mt-s"><input type="checkbox" id="cfConfirmada"> Regra confirmada com a Olimed</label>
+      </div></div>
+      <div class="card"><div class="card-h"><div><h3>Base de cálculo</h3><p>O que entra no valor sobre o qual se aplica o %</p></div></div><div class="card-b">
+        <p class="small muted">Sempre: valor dos produtos (vProd). Marque o que também deve entrar:</p>
+        <div class="checks"><label class="check"><input type="checkbox" id="cfB_deduzirDesconto"> Deduzir descontos</label><label class="check"><input type="checkbox" id="cfB_frete"> Somar frete</label><label class="check"><input type="checkbox" id="cfB_seguro"> Somar seguro</label><label class="check"><input type="checkbox" id="cfB_outras"> Somar outras despesas</label><label class="check"><input type="checkbox" id="cfB_ipi"> Somar IPI</label><label class="check"><input type="checkbox" id="cfB_st"> Somar ICMS-ST</label></div>
+        <div class="alert a-war small mt-s">Padrão: frete, impostos e despesas FORA da base (não presumir). Confirme com a Olimed.</div>
+      </div></div>
+      <div class="card"><div class="card-h"><div><h3>Faixas</h3><p>10%, 3%, 2% e 1% (4% excluída)</p></div></div><div class="card-b">
+        <div class="field"><label>Faixa para venda abaixo do menor preço da tabela</label><select id="cfAbaixo"><option value="1">1% (nota da tabela Olimed)</option><option value="2">2%</option><option value="3">3%</option><option value="10">10%</option></select></div>
+        <div class="field mt-s"><label>Item sem percentual identificado (estimativa até ajustar)</label><select id="cfSemPct"><option value="1">Estimar a 1%</option><option value="2">Estimar a 2%</option><option value="3">Estimar a 3%</option><option value="10">Estimar a 10%</option><option value="">Não estimar (fica fora)</option></select></div>
+        <div class="field mt-s"><label>Tolerância para considerar comissão "conferida" (R$)</label><input id="cfTolDiv" inputmode="decimal"></div>
+        <div class="field mt-s"><label>Raiz do CNPJ da Olimed (bloqueia NFs de outras representadas)</label><input id="cfCnpj"></div>
+      </div></div>
+      <div class="card"><div class="card-h"><div><h3>Calendário de pagamento</h3><p>Usado na capa (inicio.html) para prever o mês do crédito</p></div></div><div class="card-b">
+        <div class="field"><label>Quando a Olimed paga</label><select id="cfMesPag"><option value="0">No mesmo mês do fim do período</option><option value="1">No mês seguinte ao fim do período</option><option value="2">Dois meses depois</option></select></div>
+        <div class="field mt-s"><label>Dia do pagamento (opcional)</label><input id="cfDiaPag" type="number" min="1" max="31"></div>
+      </div></div>
+    </div>
+    <div class="row mt"><span class="spacer"></span><button class="btn btn-p" id="cfSalvar">💾 Salvar regras</button></div>
+    <div class="card mt"><div class="card-h"><div><h3>PIN de acesso (opcional)</h3><p>Protege a abertura do sistema neste computador. Deixe vazio e salve para desativar.</p></div></div>
+      <div class="card-b row"><input id="cfPin" type="password" inputmode="numeric" maxlength="8" placeholder="4 a 8 números"><button class="btn btn-o" id="cfPinSalvar">Salvar PIN</button></div></div>
+  </section>
+</div>
+
+<footer class="rodape"><span>Olimed Material Hospitalar · gestão comercial da Schibelgs Representações</span><span>Os dados ficam neste computador</span></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../capa/js/logos/logo-olimed.js"></script>
+<script>
+  /* logomarca da Olimed (a mesma da capa); sem ela, aparece o nome em texto */
+  (function () {
+    var src = (window.LOGOS_CAPA || {}).olimed;
+    document.querySelectorAll('img.logo-olimed').forEach(function (img) {
+      if (src) img.src = src; else { img.classList.add('hidden'); var f = img.parentNode.querySelector('.fallback'); if (f) f.classList.remove('hidden'); }
+    });
+  })();
+</script>
+<script src="../capa/js/pasta-sistemas.js"></script>
+<script src="../capa/js/onedrive-config.js"></script>
+<script src="../capa/js/onedrive-nuvem.js"></script>
+<script src="../capa/js/aviso-pedido-faturado.js"></script>
+<script src="../capa/js/busca-inteligente.js"></script>
+<script src="js/util.js"></script>
+<script src="js/database.js"></script>
+<script src="js/products.js"></script>
+<script src="js/commissions.js"></script>
+<script src="js/invoices.js"></script>
+<script src="js/official-report.js"></script>
+<script src="js/clients.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/import-export.js"></script>
+<script src="js/acerto-de-contas.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+<!-- papel timbrado da Schibelgs em toda impressão / PDF / relatório Excel -->
+<script src="../capa/js/timbrado.js"></script>
+<!-- aviso "✓ Item salvo" a cada modificação gravada -->
+<script src="../capa/js/item-salvo.js"></script>
+</body>
+</html>

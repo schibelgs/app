@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Injex · Schibelgs</title>
+<link rel="icon" href="../capa/imagens/aba-injex.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ícones (linha fina, cor do texto) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-painel" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></symbol>
+  <symbol id="i-backup" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></symbol>
+  <symbol id="i-regras" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-cifrao" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5C16 5 14.3 4.5 12 4.5c-3 0-5 1.4-5 3.6 0 5 10 2.6 10 7.6 0 2.2-2 3.8-5 3.8-2.6 0-4.4-.8-5.3-2.5"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+  <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-mov" viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4"/><path d="M17 20V4M13 16l4 4 4-4"/></symbol>
+  <symbol id="i-zero" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/></symbol>
+  <!-- ícones das abas, iguais aos da Hipolabor -->
+  <symbol id="t-painel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="t-estoque" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/></symbol>
+  <symbol id="t-boia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+</svg>
+
+<!-- trava de aba -->
+<div id="abaLock" class="lock hidden"><div class="box">
+  <img class="logo-injex" alt="Injex"><h3>O sistema Injex já está aberto</h3>
+  <p class="muted mt-s">Ele está aberto em outra aba ou janela deste navegador. Use aquela aba para não perder alterações.</p>
+  <button class="btn btn-p w100 mt" id="abaUsar">Usar esta aba</button></div></div>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="mast-capa" href="../inicio.html" title="Voltar ao início"><svg class="ico"><use href="#i-voltar"/></svg><span>Início</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    <a class="mast-logo" href="#painel" data-ir="painel" title="Painel"><img class="logo-injex" alt="Injex Indústrias Cirúrgicas"><span class="fallback hidden">INJEX</span></a>
+    <div class="mast-sep"></div>
+    <div class="mast-tit"><b>Gestão de Comissões</b><small>Representante · SCHIBELGS REPRESENTAÇÕES LTDA</small></div>
+    <span class="spacer"></span>
+    <div class="row mast-st"><button class="chip-btn salvar" id="btnSalvar" type="button" title="Salvar agora no navegador e no arquivo da pasta">💾 Salvar</button><button class="chip-btn" id="pastaChip" type="button">☁️</button><span class="chip c-pri" id="saveState">Banco local</span></div>
+  </div>
+  <nav class="tabs" aria-label="Menu principal"><div class="tabs-in">
+    <ul class="nav" id="nav">
+      <!-- ordem e ícones no padrão da Hipolabor (07/12/2026); Regras (própria da Injex) antes do Backup -->
+      <li><a href="#painel" data-p="painel"><svg class="ico"><use href="#t-painel"/></svg>Painel</a></li>
+      <li><a href="#notas" data-p="notas"><svg class="ico"><use href="#i-caixa"/></svg>Notas Fiscais</a></li>
+      <li><a href="#comissoes" data-p="comissoes"><svg class="ico"><use href="#i-cifrao"/></svg>Comissões por mês</a></li>
+      <li><a href="#estoque" data-p="estoque"><svg class="ico"><use href="#t-estoque"/></svg>Estoque</a></li>
+      <li><a href="#config" data-p="config"><svg class="ico"><use href="#i-regras"/></svg>Regras</a></li>
+      <li><a href="#backup" data-p="backup"><svg class="ico"><use href="#t-boia"/></svg>Backup</a></li>
+    </ul>
+    <div class="crumb"><span>Injex /</span><b id="crumb">Painel</b></div>
+  </div></nav>
+</header>
+
+<div class="main">
+  <!-- ===================== PAINEL ===================== -->
+  <section class="page" id="p-painel">
+    <div class="page-h"><div><span class="eyebrow">Painel executivo</span><h1>Comissões Injex</h1><p class="sub">Previsão da comissão da Injex a partir dos XMLs das notas fiscais.</p></div></div>
+    <div class="grid g4" id="dKpis"></div>
+    <div class="card mt"><div class="card-h"><div><h3>Comissão estimada por mês de recebimento</h3><p>O que o cliente paga de 1 ao fim do mês entra no fechamento; a Injex paga no dia 10 do mês seguinte</p></div></div><div class="card-b" id="dPrev"></div></div>
+    <div class="card mt"><div class="card-h"><div><h3>Pontos de atenção</h3><p>O que precisa de conferência agora</p></div></div><div class="card-b" id="dAlertas"></div></div>
+  </section>
+
+  <!-- ===================== NOTAS FISCAIS ===================== -->
+  <section class="page hidden" id="p-notas">
+    <div class="page-h"><div><span class="eyebrow">Faturamento</span><h1>Notas Fiscais</h1><p class="sub">Importe os XMLs das NF-e da Injex. A chave de acesso impede importação duplicada e NFs de outras empresas são recusadas.</p></div></div>
+    <div class="card"><div class="card-b pt">
+      <div class="drop" id="dropNF" tabindex="0" role="button"><div class="drop-ic"><svg class="ico"><use href="#i-upload"/></svg></div><b>Clique ou arraste um ou vários arquivos XML de NF-e</b><span>Por exemplo, os arquivos da pasta "04 - INJEX\NFS"</span></div>
+    </div></div>
+    <div id="nfFila"></div>
+    <div class="card mt"><div class="card-h"><h3>Notas fiscais cadastradas</h3>
+      <div class="row filtros"><input id="nfBusca" type="search" placeholder="🔎 NF, cliente ou pedido">
+        <select id="nfFSit"><option value="">Pagamento: todos</option><option>a vencer</option><option>vencida</option><option>em atraso</option><option>paga em parte</option><option>paga pelo cliente</option></select>
+        <input type="date" id="nfFIni" title="Emissão de"><input type="date" id="nfFFim" title="Emissão até"></div></div>
+      <div class="tbl-wrap" id="nfLista"></div></div>
+  </section>
+
+  <!-- ===================== COMISSÕES POR MÊS ===================== -->
+  <section class="page hidden" id="p-comissoes">
+    <div class="page-h"><div><span class="eyebrow">Apuração mensal</span><h1>Comissões por mês</h1><p class="sub">Calculada pelo sistema para cada mês de pagamento. Quando a Injex informar o valor, registre em "Conferida pela Injex".</p></div></div>
+    <div class="card"><div class="card-h"><h3>Regra aplicada</h3><a href="#config" class="btn btn-o btn-sm" data-ir="config">Alterar regras</a></div><div class="card-b" id="comRegra"></div></div>
+    <div class="card mt"><div class="card-h"><h3>Comissão por mês de pagamento</h3></div><div class="tbl-wrap" id="comLista"></div></div>
+  </section>
+
+  <!-- ===================== ESTOQUE ===================== -->
+  <section class="page hidden" id="p-estoque">
+    <div class="page-h"><div><span class="eyebrow">Inteligência de estoque</span><h1>Estoque diário Injex</h1><p class="sub">Carregue o relatório "Saldo produto – estoque – representantes" (TXT ou XLSX) de cada dia para ver o saldo e as entradas e saídas de cada produto. Só leitura: não altera notas nem comissões.</p></div>
+      <button class="btn btn-p" id="esCarregar" type="button"><svg class="ico"><use href="#i-upload"/></svg> Carregar relatório(s)</button></div>
+    <div class="card"><div class="card-b pt">
+      <div class="drop" id="dropEstoque" tabindex="0" role="button"><div class="drop-ic"><svg class="ico"><use href="#i-upload"/></svg></div><b>Clique ou arraste um ou vários relatórios de estoque (TXT ou XLSX)</b><span>Por exemplo, os arquivos da pasta "04 - INJEX\ESTOQUE". A data de cada relatório vem do nome do arquivo (ex.: "retrato 18 11"); os arquivos são lidos só neste computador.</span></div>
+    </div></div>
+    <div class="es-visoes" id="esVisoes" role="tablist">
+      <button type="button" class="on" data-v="dia"><svg class="ico"><use href="#i-caixa"/></svg>Saldo do dia</button>
+      <button type="button" data-v="mov"><svg class="ico"><use href="#i-mov"/></svg>Entradas e saídas</button>
+      <button type="button" data-v="rel"><svg class="ico"><use href="#i-cal"/></svg>Relatórios guardados</button>
+    </div>
+
+    <!-- ===== visão: saldo do dia ===== -->
+    <div class="es-visao" id="esV-dia">
+    <div id="esVazio" class="card"><div class="card-b"><div class="empty"><div class="e">📦</div>Nenhum relatório de estoque carregado ainda.</div></div></div>
+    <div id="esPainel" class="hidden es-com-dados">
+      <div class="es-linha"><span id="esArquivo"></span><span class="row"><select id="esRel" class="hidden" title="Relatórios guardados nos dados do Injex"></select><span class="chip c-suc" id="esData"></span></span></div>
+      <div class="card"><div class="card-h"><h3>Detalhamento de produtos</h3>
+        <div class="row filtros"><input id="esBusca" type="search" placeholder="🔎 Código ou descrição">
+          <select id="esCat"><option value="">Todas as categorias</option></select>
+          <select id="esSit"><option value="">Todos os saldos</option><option value="positive">Positivo</option><option value="negative">Negativo</option><option value="zero">Zerado</option></select>
+          <select id="esOrdem"><option value="default">Ordem do arquivo</option><option value="desc">Maior estoque → menor</option><option value="asc">Menor estoque → maior</option><option value="name">Descrição A–Z</option></select>
+          <button class="btn btn-o btn-sm" id="esCsv" type="button">⬇ Exportar CSV</button><button class="btn btn-o btn-sm" id="esImprimir" type="button">🖨 Imprimir / PDF</button></div></div>
+        <div class="tbl-wrap" id="esLista"></div>
+        <div class="es-pag"><span id="esPagInfo"></span><span class="row"><button class="btn btn-o btn-sm" id="esAnt" type="button">‹ Anterior</button><button class="btn btn-o btn-sm" id="esProx" type="button">Próxima ›</button></span></div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ===== visão: entradas e saídas ===== -->
+    <div class="es-visao hidden" id="esV-mov">
+      <div id="mVazio" class="card"><div class="card-b"><div class="empty"><div class="e">📈</div><span id="mVazioTxt">Carregue relatórios de pelo menos 2 dias para comparar.</span></div></div></div>
+      <div id="mPainel" class="hidden">
+        <div class="card mv-comp"><div class="card-b">
+          <div class="mv-sel">
+            <label>De <select id="mA"></select></label>
+            <span class="mv-seta">→</span>
+            <label>Para <select id="mB"></select></label>
+            <span class="row" id="mAtalhos"><span class="muted small">Atalhos:</span>
+              <button type="button" class="btn btn-o btn-sm" data-atalho="dia">Último dia × dia anterior</button>
+              <button type="button" class="btn btn-o btn-sm" data-atalho="semana">Última semana</button>
+              <button type="button" class="btn btn-o btn-sm" data-atalho="tudo">Período todo</button></span>
+            <span class="chip c-pri" id="mPeriodo"></span>
+          </div>
+          <div id="mAviso"></div>
+          <p class="mv-como"><b>Como ler:</b> o relatório da Injex traz só o <b>saldo</b> (Estoque Imediato) de cada produto. <span class="mv-mais">Entrada</span> = o saldo subiu de um relatório para o outro; <span class="mv-menos">saída</span> = o saldo caiu. É a mudança <b>líquida</b> do período (se entraram 100 e saíram 80, aparece entrada de 20) e o relatório não informa o motivo. Os produtos são comparados pelo código.</p>
+        </div></div>
+        <div class="grid g4 mt" id="mKpis"></div>
+        <div class="card mt"><div class="card-h"><div><h3>Entradas e saídas dia a dia</h3><p>Soma das subidas e das quedas de saldo de um dia para o seguinte, dentro do período escolhido</p></div></div><div class="card-b" id="mLinha"></div></div>
+        <div class="grid g2 mt">
+          <div class="card"><div class="card-h"><div><h3>Maiores entradas</h3><p>Produtos cujo saldo mais subiu · clique para ver o histórico</p></div></div><div class="card-b" id="mTopEnt"></div></div>
+          <div class="card"><div class="card-h"><div><h3>Maiores saídas</h3><p>Produtos cujo saldo mais caiu · clique para ver o histórico</p></div></div><div class="card-b" id="mTopSai"></div></div>
+        </div>
+        <div class="card mt"><div class="card-h"><div><h3>Movimento por categoria</h3><p>Clique numa categoria para filtrar a tabela abaixo</p></div></div><div class="tbl-wrap" id="mCats"></div></div>
+        <div class="card mt"><div class="card-h"><h3>Produto a produto</h3>
+          <div class="row filtros"><input id="mBusca" type="search" placeholder="🔎 Código ou descrição">
+            <select id="mCat"><option value="">Todas as categorias</option></select>
+            <select id="mTipo"><option value="">Todos os movimentos</option><option value="mov">Com entrada ou saída</option><option value="entrada">Só entradas</option><option value="saida">Só saídas</option><option value="igual">Sem mudança</option><option value="novo">Novos no relatório</option><option value="saiu">Fora do relatório</option></select>
+            <select id="mOrdem"><option value="mov">Maior movimento</option><option value="saida">Maiores saídas</option><option value="entrada">Maiores entradas</option><option value="pct">Maior variação %</option><option value="saldo">Maior saldo atual</option><option value="nome">Descrição A–Z</option><option value="cod">Código</option></select>
+            <button class="btn btn-o btn-sm" id="mCsv" type="button">⬇ Exportar CSV</button></div></div>
+          <span id="mThA" class="hidden"></span><span id="mThB" class="hidden"></span>
+          <div class="tbl-wrap" id="mLista"></div>
+          <div class="es-pag"><span id="mPagInfo"></span><span class="row"><button class="btn btn-o btn-sm" id="mAnt" type="button">‹ Anterior</button><button class="btn btn-o btn-sm" id="mProx" type="button">Próxima ›</button></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== visão: relatórios guardados ===== -->
+    <div class="es-visao hidden" id="esV-rel">
+      <div class="card"><div class="card-h"><div><h3>Relatórios guardados</h3><p>Ficam nos dados do Injex (pasta automática e backup), até 60. A data de cada um vem do nome do arquivo; se estiver errada, corrija aqui (fica registrado no histórico).</p></div></div><div class="tbl-wrap" id="esRelLista"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== BACKUP ===================== -->
+  <section class="page hidden" id="p-backup">
+    <div class="page-h"><div><span class="eyebrow">Segurança</span><h1>Backup e segurança dos dados</h1><p class="sub">Os dados ficam no banco local deste navegador. Ligue a gravação automática na pasta "20 - SISTEMA REPRESENTADAS": o sistema grava em "injex/injex_dados.json".</p></div></div>
+    <div class="card"><div class="card-b pt" id="bkInfo"></div></div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="card-h"><div><h3>Backup completo</h3><p>Arquivo .json com verificação de integridade (SHA-256), gravado na pasta "injex/backups". Fica só o último: o anterior é apagado</p></div></div><div class="card-b row"><button class="btn btn-p" id="bkBaixar">Baixar backup</button><button class="btn btn-o" id="bkRestaurar">Restaurar backup</button></div></div>
+      <div class="card"><div class="card-h"><div><h3>Pasta automática</h3><p>Grava "injex/injex_dados.json" a cada alteração (Chrome/Edge)</p></div></div><div class="card-b row"><button class="btn btn-o" id="bkPasta">Escolher pasta</button><button class="btn btn-o" id="bkSincronizar">Gravar agora</button></div></div>
+    </div>
+    <div class="card mt"><div class="card-h"><div><h3>Histórico de alterações</h3><p>Importações, pagamentos lançados, valores conferidos e mudanças de regra (últimas 300)</p></div></div><div class="tbl-wrap" id="bkHistorico" style="max-height:420px"></div></div>
+  </section>
+
+  <!-- ===================== REGRAS ===================== -->
+  <section class="page hidden" id="p-config">
+    <div class="page-h"><div><span class="eyebrow">Configuração</span><h1>Regras de cálculo</h1><p class="sub">Regras informadas pelo representante em 06/12/2026. Alterações ficam registradas no histórico.</p></div></div>
+    <div class="grid g2">
+      <div class="card"><div class="card-h"><div><h3>Comissão</h3><p>Percentual e base de cálculo</p></div></div><div class="card-b">
+        <div class="field"><label>Percentual de comissão (%)</label><input id="cfPct" inputmode="decimal"></div>
+        <div class="field mt-s"><label>Base de cálculo</label><select id="cfBase"><option value="vNF">Total da nota (produtos + IPI + frete)</option><option value="vProd">Só o valor dos produtos</option><option value="vProdIPI">Produtos + IPI (sem frete)</option></select></div>
+      </div></div>
+      <div class="card"><div class="card-h"><div><h3>Calendário de pagamento</h3><p>Fechamento do dia 1 ao fim do mês, pelo pagamento do cliente</p></div></div><div class="card-b">
+        <div class="field"><label>Quando a Injex paga</label><select id="cfMesPag"><option value="0">No mesmo mês do fechamento</option><option value="1">No mês seguinte ao fechamento</option><option value="2">Dois meses depois</option></select></div>
+        <div class="field mt-s"><label>Dia do pagamento</label><input id="cfDiaPag" type="number" min="1" max="31"></div>
+        <div class="field mt-s"><label>Raiz do CNPJ da Injex (bloqueia NFs de outras representadas)</label><input id="cfCnpj"></div>
+      </div></div>
+    </div>
+    <div class="row mt"><span class="spacer"></span><button class="btn btn-p" id="cfSalvar">Salvar regras</button></div>
+  </section>
+</div>
+
+<footer class="rodape"><span>Injex Indústrias Cirúrgicas · gestão de comissões da Schibelgs Representações</span><span>Os dados ficam neste computador</span></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../capa/js/logos/logo-injex.js"></script>
+<script>
+  /* logomarca da Injex (a mesma da capa); sem ela, aparece o nome em texto */
+  (function () {
+    var src = (window.LOGOS_CAPA || {}).injex;
+    document.querySelectorAll('img.logo-injex').forEach(function (img) {
+      if (src) img.src = src; else { img.classList.add('hidden'); var f = img.parentNode.querySelector('.fallback'); if (f) f.classList.remove('hidden'); }
+    });
+  })();
+</script>
+<script src="../capa/js/pasta-sistemas.js"></script>
+<script src="../capa/js/onedrive-config.js"></script>
+<script src="../capa/js/onedrive-nuvem.js"></script>
+<script src="../capa/js/aviso-pedido-faturado.js"></script>
+<script src="../capa/js/busca-inteligente.js"></script>
+<script src="js/util.js"></script>
+<script src="js/database.js"></script>
+<script src="js/comissao.js"></script>
+<script src="js/notas.js"></script>
+<script src="js/acerto-de-contas.js"></script>
+<script src="js/painel.js"></script>
+<script src="js/pasta.js"></script>
+<script src="js/estoque-mov.js"></script>
+<script src="js/estoque.js"></script>
+<script src="js/app.js"></script>
+<!-- papel timbrado da Schibelgs em toda impressão / PDF / relatório Excel -->
+<script src="../capa/js/timbrado.js"></script>
+<!-- aviso "✓ Item salvo" a cada modificação gravada -->
+<script src="../capa/js/item-salvo.js"></script>
+</body>
+</html>

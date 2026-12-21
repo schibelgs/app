@@ -1,0 +1,143 @@
+/* =====================================================================
+   CARMEN'S · repaginacao.css — visual corporativo e colorido por cima
+   do estilo original (estilo.css continua intacto).
+   As cores NÃO são fixas: vêm do gerador de paleta que a própria Carmen's
+   já tem (Configurações → Cores do sistema: cor base + esquema Análogo,
+   Complementar, Tríade, Tétrade ou Monocromática — as mesmas harmonias do
+   artefato "Gerador de Paleta"). Por isso aqui só se usam as variáveis
+   --cor-1..5 (paleta da cor base) e --ac-0..9 (acentos harmônicos).
+   ===================================================================== */
+
+:root {
+  --rp-grad: linear-gradient(112deg, color-mix(in srgb, var(--cor-5) 85%, #000) 0%, var(--cor-5) 30%, var(--cor-1) 72%, var(--cor-2) 100%);
+  --rp-friso: linear-gradient(90deg, var(--ac-1) 0 12.5%, var(--ac-2) 12.5% 25%, var(--ac-3) 25% 37.5%, var(--ac-4) 37.5% 50%, var(--ac-5) 50% 62.5%, var(--ac-6) 62.5% 75%, var(--ac-7) 75% 87.5%, var(--ac-8) 87.5% 100%);
+  --radius: 10px;
+  --bg-app: #F4F6F9;
+}
+html, body { background: var(--bg-app); }
+
+/* ---------- barra superior em degradê da cor base ---------- */
+.topbar { position: relative; background: var(--rp-grad); border-bottom: 0; padding: 12px 22px 15px; color: #fff; box-shadow: 0 6px 20px color-mix(in srgb, var(--cor-5) 30%, transparent); }
+.topbar::before { content: ''; position: absolute; inset: 0 0 0 55%; background-image: radial-gradient(rgba(255,255,255,.15) 1.3px, transparent 1.5px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(100deg, transparent, #000 70%); mask-image: linear-gradient(100deg, transparent, #000 70%); pointer-events: none; }
+.topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--rp-friso); }
+.topbar > * { position: relative; }
+.app-logo { background: #fff; padding: 4px 8px; border-radius: 10px; height: 44px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.app-title { color: #fff; font-size: 16px; font-weight: 700; }
+.app-subtitle { color: rgba(255,255,255,.8); }
+.status-pill { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.3); }
+.status-pill.pendente { background: #FFF5DB; color: #8A5300; border-color: #FFD27A; }
+.topbar-left .btn-topbar { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.3); border-radius: 999px; }
+.topbar-left .btn-topbar:hover { background: #fff; color: var(--cor-5); }
+/* link da loja Carmen's Medicinal (https://carmensmed.com/) — sempre visível no topo */
+.btn-loja { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 7px 14px; border-radius: 999px; background: #fff; color: var(--cor-5); font-weight: 700; font-size: 13px; text-decoration: none; box-shadow: inset 0 -3px 0 var(--ac-2), 0 2px 8px rgba(0,0,0,.15); transition: transform .12s, box-shadow .12s; }
+.btn-loja small { font-weight: 600; font-size: 11px; color: var(--cor-1); opacity: .85; }
+.btn-loja:hover { transform: translateY(-1px); box-shadow: inset 0 -3px 0 var(--ac-2), 0 6px 16px rgba(0,0,0,.22); }
+.btn-loja:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 900px) { .btn-loja small { display: none; } }
+@media print { .btn-loja { display: none; } }
+
+/* botões coloridos viram pílulas claras sobre o degradê */
+.topbar-actions .btn-topbar, .topbar-actions .btn-salvar-topo { border-radius: 999px; padding: 7px 13px; }
+.topbar-actions #btnAnalise, .topbar-actions #btnComissoes, .topbar-actions #btnListaPrecos,
+.topbar-actions #btnDesfazer, .topbar-actions #btnConfig { background: #fff; border-color: transparent; box-shadow: inset 0 -3px 0 var(--bt), 0 2px 8px rgba(0,0,0,.12); }
+.topbar-actions #btnDesfazer:disabled { background: rgba(255,255,255,.2); color: rgba(255,255,255,.75); box-shadow: none; opacity: 1; }
+.topbar-actions #btnTopoSalvar { background: var(--ac-2); border-color: var(--ac-2); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+
+/* ---------- faixa da pasta e busca ---------- */
+.folder-bar { background: color-mix(in srgb, var(--cor-1) 5%, #fff); }
+.folder-badge { background: #fff; border-color: color-mix(in srgb, var(--cor-1) 30%, #fff); color: var(--cor-5); font-weight: 600; }
+.search-bar-wrap { padding: 12px 22px; }
+.search-input { border-radius: 999px; background: #fff; border-width: 1.5px; padding-top: 9px; padding-bottom: 9px; }
+.search-input:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-1) 15%, transparent); }
+.search-counter { border-radius: 999px; background: color-mix(in srgb, var(--cor-1) 8%, #fff); color: var(--cor-5); border-color: color-mix(in srgb, var(--cor-1) 25%, #fff); font-weight: 600; }
+.search-bar-wrap .btn-primario { border-radius: 999px; padding: 8px 16px; font-weight: 700; background: linear-gradient(120deg, var(--cor-1), var(--cor-2)); border-color: transparent; box-shadow: 0 4px 12px color-mix(in srgb, var(--cor-1) 35%, transparent); }
+
+/* ---------- resumo: cada cartão com uma cor da paleta ---------- */
+.summary-strip { gap: 10px; padding: 12px 22px; }
+.summary-card { --k: var(--ac-0); position: relative; overflow: hidden; border-radius: 12px; padding: 10px 12px 9px 15px; border-color: var(--borda); box-shadow: 0 1px 2px rgba(15,23,42,.04); transition: transform .14s, box-shadow .14s, background-color .12s; }
+.summary-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--k); }
+.summary-card:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px color-mix(in srgb, var(--k) 20%, transparent); }
+.summary-card-num { font-size: 21px; font-weight: 700; color: var(--k); }
+.summary-card.ativo { background: color-mix(in srgb, var(--k) 9%, #fff); border-color: var(--k); box-shadow: 0 0 0 1px var(--k), 0 6px 16px color-mix(in srgb, var(--k) 22%, transparent); }
+.summary-card.ativo .summary-card-num { color: var(--k); }
+.summary-card:nth-child(1) { --k: var(--cor-1); } .summary-card:nth-child(2) { --k: var(--ac-1); }
+.summary-card:nth-child(3) { --k: var(--ac-4); } .summary-card:nth-child(4) { --k: var(--ac-2); }
+.summary-card:nth-child(5) { --k: var(--ac-7); } .summary-card:nth-child(6) { --k: var(--ac-5); }
+.summary-card:nth-child(7) { --k: var(--ac-3); } .summary-card:nth-child(8) { --k: var(--ac-6); }
+
+/* ---------- lista de pacientes e ficha ---------- */
+.sidebar-header { background: color-mix(in srgb, var(--cor-1) 7%, #fff); border-bottom: 2px solid color-mix(in srgb, var(--cor-1) 25%, #fff); }
+.sidebar-title { color: var(--cor-5); font-weight: 800; }
+.patient-item { border-radius: 10px; }
+.patient-item.selecionado { background: color-mix(in srgb, var(--cor-1) 10%, #fff); border-color: transparent; box-shadow: inset 4px 0 0 var(--cor-1); }
+.ficha-section { border-radius: 12px; }
+
+/* ---------- telas de Análise, Comissões, Preços e Configurações ---------- */
+.an-topo { background: var(--rp-grad); border-bottom: 0; color: #fff; padding: 14px 22px 17px; box-shadow: 0 6px 20px color-mix(in srgb, var(--cor-5) 28%, transparent); }
+.an-topo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--rp-friso); }
+.an-topo h2 { color: #fff; font-size: 18px; }
+.an-aba, .an-topo #anImprimir, .an-topo #anVoltar { border-radius: 999px; background: rgba(255,255,255,.95); border-color: transparent; padding: 7px 13px; }
+.an-aba.ativa { background: var(--bt); color: #fff; box-shadow: 0 0 0 2px #fff, 0 4px 12px rgba(0,0,0,.2); }
+.an-topo #anSalvar { border-radius: 999px; background: var(--ac-2); border-color: var(--ac-2); color: #fff; }
+.an-topo .per-btn { border-color: transparent; border-radius: 999px; background: #fff; color: var(--texto-principal); }
+.an-topo .per-pop { color: var(--texto-principal); }
+.av-card { border-radius: 16px; }
+.av-kpi { border-radius: 16px; }
+.av-kpi::before { width: 5px; }
+.cfg-grupo h3 { color: var(--cor-5); display: flex; align-items: center; gap: 8px; }
+.cfg-grupo h3::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--cor-1) 40%, #fff), transparent); }
+.cfg-card { border-radius: 16px; }
+.cfg-card:hover { box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 20%, transparent); }
+
+/* ---------- rodapé, janelas e avisos ---------- */
+.footer-lgpd { background: color-mix(in srgb, var(--cor-5) 92%, #000); color: rgba(255,255,255,.85); border-top: 0; }
+.modal-box { border-radius: 16px; border-top: 5px solid var(--cor-1); }
+.modal-header { background: color-mix(in srgb, var(--cor-1) 6%, #fff); }
+.modal-header h3 { color: var(--cor-5); font-weight: 700; }
+.lock-screen { background: var(--rp-grad); }
+.lock-card { border-radius: 18px; border-top: 5px solid var(--ac-2); }
+
+@media print {
+  .topbar, .an-topo { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+  .topbar::before, .topbar::after, .an-topo::after { display: none; }
+  .an-topo h2 { color: #000; }
+}
+
+/* busca: aviso de pacientes escondidos pelo filtro do resumo */
+.busca-fora-filtro { margin: 6px 8px 8px; padding: 9px 12px; border-radius: 12px; background: #FFF6E0; border: 1px solid #F2D38A; color: #6B4A00; font-size: 12.5px; line-height: 1.45; }
+.busca-fora-filtro button { margin-left: 6px; border: 0; border-radius: 999px; padding: 3px 10px; background: var(--cor-5, #1d6f8c); color: #fff; font: 700 12px inherit; cursor: pointer; }
+
+/* ---------- 6. Histórico de compras (js/08-carmens-historico-de-compras.js) ---------- */
+.hc-anos { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.hc-ano { border: 1px solid #D5E3EA; background: #fff; color: var(--texto-secundario, #4b5b66); border-radius: 999px; padding: 5px 12px; font: 600 12.5px inherit; cursor: pointer; }
+.hc-ano b { margin-left: 4px; color: var(--cor-5, #1d6f8c); }
+.hc-ano:hover { border-color: var(--ac-2, #1d6f8c); }
+.hc-ano.ativo { background: var(--cor-5, #1d6f8c); border-color: transparent; color: #fff; }
+.hc-ano.ativo b { color: #fff; }
+.hc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.hc-kpi { background: #F5F9FB; border: 1px solid #E2ECF1; border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; box-shadow: inset 3px 0 0 var(--ac-2, #1d6f8c); }
+.hc-kpi span { font-size: 11.5px; color: var(--texto-secundario, #4b5b66); font-weight: 600; }
+.hc-kpi b { font-size: 19px; color: var(--cor-5, #1d6f8c); font-variant-numeric: tabular-nums; }
+.hc-kpi small { font-size: 11px; color: var(--texto-vazio, #8a98a2); }
+.hc-tabela-wrap { max-height: 340px; overflow-y: auto; border: 1px solid #E2ECF1; border-radius: 12px; }
+.hc-tabela { width: 100%; border-collapse: collapse; font-size: 13px; }
+.hc-tabela th { position: sticky; top: 0; background: #EEF5F8; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--cor-5, #1d6f8c); padding: 8px 10px; }
+.hc-tabela td { padding: 7px 10px; border-top: 1px solid #EDF2F5; }
+.hc-tabela .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hc-tabela .hc-data { font-weight: 700; white-space: nowrap; }
+.hc-tabela tr.hc-atual td { background: #F1FAF5; }
+.hc-acao { text-align: right; width: 1%; white-space: nowrap; }
+.hc-tag { font-size: 11px; font-weight: 700; color: #11724A; background: #DDF3E7; border-radius: 999px; padding: 2px 8px; }
+.hc-del { border: 0; background: none; color: #B42318; cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 6px; }
+.hc-del:hover { background: #FDECEA; }
+.hc-nota { font-size: 12px; color: var(--texto-secundario, #4b5b66); margin: 10px 2px 0; line-height: 1.5; }
+.hc-vazio { font-size: 13px; color: var(--texto-secundario, #4b5b66); padding: 6px 2px; line-height: 1.5; }
+.hc-form { display: grid; gap: 10px; }
+.hc-form label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; }
+.badge-compras-ano { font-size: 11px; font-weight: 700; color: var(--cor-5, #1d6f8c); background: #E6F2F7; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+@media print { [data-hc-add], .hc-del { display: none; } .hc-tabela-wrap { max-height: none; } }
+.hc-ano small { margin-left: 4px; font-size: 11px; opacity: .8; font-weight: 600; }
+.hc-kpi-valor { box-shadow: inset 3px 0 0 #11724A; }
+.hc-kpi-valor b { color: #11724A; }
+.hc-sem { color: var(--texto-vazio, #8a98a2); font-size: 12px; }
+.hc-aj { font-size: 10.5px; font-weight: 700; color: #7A4B00; background: #FFF1CF; border-radius: 999px; padding: 1px 6px; }

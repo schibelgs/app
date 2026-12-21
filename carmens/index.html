@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carmen's · Schibelgs</title>
+  <link rel="icon" href="../capa/imagens/aba-carmens.svg" type="image/svg+xml" />
+  <!-- SheetJS xlsx 0.20.3 (embutido) -->
+  <script src="bibliotecas/xlsx.min.js"></script>
+  <!-- pdf.js 3.11.174 (embutido) -->
+  <script src="bibliotecas/pdf.min.js"></script>
+  <script src="bibliotecas/pdf.worker.min.js"></script>
+  <!-- JSZip 3.10.1 (embutido) -->
+  <script src="bibliotecas/jszip.min.js"></script>
+  <!-- zip.js 2.x (embutido) — ZIP com senha AES-256 -->
+  <script src="bibliotecas/zip.min.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <!-- visual repaginado (usa as cores do tema escolhido em Configurações) -->
+  <link rel="stylesheet" href="css/repaginacao.css">
+  <!-- tela adaptativa: ajusta ao monitor (deitado 1920×1080 ou em pé 900×1440) -->
+  <link rel="stylesheet" href="css/adaptativo.css">
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div style="font-size: 32px;">🔒</div>
+      <h2 id="lockTitle" style="margin:0; font-size: 18px; color: var(--texto-principal);">Painel bloqueado</h2>
+      <p style="margin:0; font-size:13px; color: var(--texto-secundario);">
+        Digite o PIN de acesso para visualizar os dados cadastrais.
+      </p>
+      <input type="password" id="lockPinInput" class="field-input" placeholder="••••" style="text-align:center; font-size:18px; letter-spacing:6px;" />
+      <div id="lockError" style="color:#DC2626; font-size:12px; font-weight:600; display:none;">PIN incorreto.</div>
+      <button type="button" id="btnUnlock" class="btn-primario" style="justify-content:center; padding:10px;">Desbloquear</button>
+    </div>
+  </div>
+
+  <div class="analise-page" id="analisePage">
+    <header class="an-topo">
+      <div class="an-titulo-abas">
+        <h2 id="anTituloPagina">Análise de vendas</h2>
+        <nav class="an-abas" role="tablist" aria-label="Navegar entre as telas">
+          <button type="button" class="an-aba" id="anAbaAnalise" data-view="analise" role="tab">📊 Análise de vendas</button>
+          <button type="button" class="an-aba" id="anAbaComissoes" data-view="comissoes" role="tab">💰 Minhas comissões</button>
+          <button type="button" class="an-aba" id="anAbaPrecos" data-view="precos" role="tab">🏷️ Lista de preços</button>
+        </nav>
+      </div>
+      <div class="an-acoes" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <select id="anPeriodo" hidden autocomplete="off">
+          <option value="mes" selected>Mês atual</option><option value="ant">Mês anterior</option>
+          <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="18">18</option><option value="24">24</option>
+          <option value="tudo">Tudo</option><option value="custom">Personalizado</option>
+        </select>
+        <div class="per-wrap">
+          <button type="button" id="anPerBtn" class="per-btn" aria-haspopup="dialog" aria-expanded="false"><span class="per-ico">📅</span><span><small>Período</small><b id="anPerTxt">Mês atual</b></span><span class="per-seta">▾</span></button>
+          <div id="anPerPop" class="per-pop" role="dialog" aria-label="Escolher período" hidden></div>
+        </div>
+        <button type="button" id="anImprimir" class="btn-secundario">Imprimir / PDF</button>
+        <button type="button" id="anSalvar" class="btn-salvar-topo" title="Salvar alterações desta tela (Ctrl+S)">💾 Salvar</button>
+        <button type="button" id="anVoltar" class="btn-primario">← Voltar ao cadastro</button>
+      </div>
+    </header>
+    <div class="an-conteudo">
+      <section id="anViewAnalise"><div id="anConteudo" style="display:contents;"></div></section>
+      <section id="anViewComissoes" style="display:none;"><div id="anComissao" style="display:contents;"></div></section>
+      <section id="anViewPrecos" style="display:none;"><div id="anPrecos" style="display:contents;"></div></section>
+    </div>
+  </div>
+
+  <div class="config-page" id="configPage">
+    <header class="an-topo">
+      <div class="an-titulo-abas"><h2>⚙️ Configurações</h2></div>
+      <div class="an-acoes" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button type="button" id="cfgVoltar" class="btn-primario">← Voltar ao cadastro</button>
+      </div>
+    </header>
+    <div class="cfg-conteudo">
+      <section class="cfg-grupo">
+        <h3>📦 Dados</h3>
+        <div class="cfg-grade">
+            <button type="button" id="btnHistorico" class="cfg-card" style="--c:var(--ac-0);--cbg:var(--ac-0-bg);--cbd:var(--ac-0-bd)" title="Histórico de alterações">
+              <span class="cfg-ico">🕘</span><span class="cfg-txt"><strong>Histórico</strong><small>Veja tudo o que foi alterado, por paciente e campo</small></span><span class="cfg-seta">›</span>
+            </button>
+            <button type="button" id="btnAbrirExportar" class="cfg-card" style="--c:var(--ac-7);--cbg:var(--ac-7-bg);--cbd:var(--ac-7-bd)" title="Exportar dados">
+              <span class="cfg-ico">📤</span><span class="cfg-txt"><strong>Exportar</strong><small>Gere backup, planilha ou PDF dos cadastros</small></span><span class="cfg-seta">›</span>
+            </button>
+            <button type="button" id="btnAbrirImportar" class="cfg-card" style="--c:var(--ac-4);--cbg:var(--ac-4-bg);--cbd:var(--ac-4-bd)" title="Importar planilha/backup">
+              <span class="cfg-ico">📥</span><span class="cfg-txt"><strong>Importar</strong><small>Traga pacientes de planilha ou restaure um backup</small></span><span class="cfg-seta">›</span>
+            </button>
+        </div>
+      </section>
+      <section class="cfg-grupo">
+        <h3>🩺 Médicos e pastas</h3>
+        <div class="cfg-grade">
+            <button type="button" id="btnSyncMedicos" class="cfg-card" style="--c:var(--ac-5);--cbg:var(--ac-5-bg);--cbd:var(--ac-5-bd)" title="Enviar a planilha de médicos e sincronizar a base de médicos">
+              <span class="cfg-ico">🔄</span><span class="cfg-txt"><strong>Sincronizar médicos</strong><small>Envie a planilha de médicos e atualize a base</small></span><span class="cfg-seta">›</span>
+            </button>
+            <button type="button" id="btnVerificarPastas" class="cfg-card" style="--c:var(--ac-8);--cbg:var(--ac-8-bg);--cbd:var(--ac-8-bd)" title="Comparar as pastas do computador com os pacientes ativos">
+              <span class="cfg-ico">🗂️</span><span class="cfg-txt"><strong>Verificar pastas</strong><small>Ache pastas no computador sem paciente no cadastro</small></span><span class="cfg-seta">›</span>
+            </button>
+        </div>
+      </section>
+      <section class="cfg-grupo">
+        <h3>🔐 Segurança e aparência</h3>
+        <div class="cfg-grade cfg-grade-2">
+            <button type="button" id="btnSeguranca" class="cfg-card" style="--c:var(--ac-6);--cbg:var(--ac-6-bg);--cbd:var(--ac-6-bd)" title="Configurar PIN">
+              <span class="cfg-ico">🔒</span><span class="cfg-txt"><strong>PIN de acesso</strong><small>Defina ou altere o PIN que bloqueia a tela</small></span><span class="cfg-seta">›</span>
+            </button>
+          <div class="cfg-card cfg-card-tema" style="--c:var(--ac-1);--cbg:var(--ac-1-bg);--cbd:var(--ac-1-bd)">
+            <div class="cfg-card-tema-topo"><span class="cfg-ico">🎨</span><span class="cfg-txt"><strong>Cores do sistema</strong><small>A cor base e o esquema mudam botões, abas e gráficos</small></span></div>
+        <div class="tema-menu-wrapper" id="temaMenuWrapper">
+          <button
+            type="button"
+            id="btnTemaMenu"
+            class="btn-topbar"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="temaPopover"
+            title="Escolher cor base"
+          >
+            <span id="temaAtualSwatch" style="display:inline-block; width:12px; height:12px; border-radius:50%; background: var(--cor-base); border: 1px solid rgba(0,0,0,0.15);"></span>
+            <span id="temaAtualLabel">Cor</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+
+          <div id="temaPopover" class="tema-popover" role="dialog" aria-label="Configurar cor base">
+            <div class="tema-popover-header">Cor base</div>
+
+            <div class="color-picker-row">
+              <input type="color" id="colorInput" class="color-input-native" value="#0197BE" aria-label="Escolher cor base" />
+              <input type="text" id="hexInput" class="hex-input" value="#0197BE" maxlength="7" aria-label="Código hexadecimal" />
+            </div>
+
+            <div class="presets-row" id="presetsRow" aria-label="Sugestões de cor">
+              <button type="button" class="preset-swatch" data-cor="#0197BE" style="background:#0197BE;" title="Azul petróleo"></button>
+              <button type="button" class="preset-swatch" data-cor="#3B82F6" style="background:#3B82F6;" title="Azul"></button>
+              <button type="button" class="preset-swatch" data-cor="#8B5CF6" style="background:#8B5CF6;" title="Roxo"></button>
+              <button type="button" class="preset-swatch" data-cor="#EC4899" style="background:#EC4899;" title="Rosa"></button>
+              <button type="button" class="preset-swatch" data-cor="#F59E0B" style="background:#F59E0B;" title="Âmbar"></button>
+              <button type="button" class="preset-swatch" data-cor="#10B981" style="background:#10B981;" title="Esmeralda"></button>
+              <button type="button" class="preset-swatch" data-cor="#EF4444" style="background:#EF4444;" title="Vermelho"></button>
+              <button type="button" class="preset-swatch" data-cor="#6B7280" style="background:#6B7280;" title="Cinza"></button>
+            </div>
+
+            <div class="tema-popover-header">Esquema de harmonia</div>
+            <div class="esquema-grid" id="esquemaGrid">
+              <button type="button" class="esquema-opcao ativo" data-esquema="analogo">Análogo</button>
+              <button type="button" class="esquema-opcao" data-esquema="complementar">Complementar</button>
+              <button type="button" class="esquema-opcao" data-esquema="triade">Tríade</button>
+              <button type="button" class="esquema-opcao" data-esquema="tetrade">Tétrade</button>
+              <button type="button" class="esquema-opcao" data-esquema="monocromatica" style="grid-column: 1 / -1;">Monocromática</button>
+            </div>
+
+            <div class="tema-popover-header">Prévia da paleta</div>
+            <div class="paleta-preview" id="paletaPreview">
+              <div class="paleta-preview-swatch" style="background:var(--cor-1);"></div>
+              <div class="paleta-preview-swatch" style="background:var(--cor-2);"></div>
+              <div class="paleta-preview-swatch" style="background:var(--cor-3);"></div>
+              <div class="paleta-preview-swatch" style="background:var(--cor-4);"></div>
+              <div class="paleta-preview-swatch" style="background:var(--cor-5);"></div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="../inicio.html" class="btn-topbar" id="btnVoltarCapa" title="Voltar ao início (capa com todas as representadas)" style="text-decoration:none;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M15 18l-6-6 6-6"/></svg>Início</a>
+        <img id="logoApp" class="app-logo" src="imagens/imagem-1.png" alt="Schibelgs Representações" title="Schibelgs Representações — clique para trocar a logomarca" />
+        <div class="app-brand">
+          <h1 class="app-title">Cadastro de Pacientes</h1>
+          <span class="app-subtitle">Schibelgs Representações</span>
+        </div>
+        <a href="https://carmensmed.com/" class="btn-loja" id="btnLoja" target="_blank" rel="noopener noreferrer" title="Abrir a loja da Carmen's Medicinal (carmensmed.com) numa aba nova">🛒 Loja Carmen's <small>carmensmed.com ↗</small></a>
+        <div id="statusPill" class="status-pill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">Tudo salvo</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btnAnalise" class="btn-topbar" title="Abrir a página de análise de vendas">📊 Análise de vendas</button>
+        <button type="button" id="btnComissoes" class="btn-topbar" title="Abrir minhas comissões">💰 Minhas comissões</button>
+        <button type="button" id="btnListaPrecos" class="btn-topbar" title="Abrir a lista de preços">🏷️ Lista de preços</button>
+        <button type="button" id="btnTopoSalvar" class="btn-salvar-topo" title="Salvar alterações (Ctrl+S)">💾 Salvar</button>
+        <button type="button" id="btnDesfazer" class="btn-topbar" title="Desfazer última alteração salva" disabled>↩ Desfazer</button>
+        <button type="button" id="btnConfig" class="btn-topbar" title="Histórico, exportar/importar, médicos, pastas, PIN e cores">⚙️ Configurações</button>
+
+
+      </div>
+    </header>
+
+    <section class="folder-bar" aria-label="Pasta de salvamento local">
+      <div class="folder-info">
+        <span style="color: var(--texto-secundario);">Pasta principal dos pacientes:</span>
+        <span id="folderNameBadge" class="folder-badge">Nenhuma pasta selecionada</span>
+        <span id="folderNotice" class="folder-warning">Escolha uma pasta principal uma única vez. O sistema criará nela as pastas de cada paciente automaticamente.</span>
+      </div>
+      <div class="folder-actions">
+        <button type="button" id="btnEscolherPasta" class="btn-secundario btn-mini">Escolher pasta</button>
+        <button type="button" id="btnRecarregarPasta" class="btn-secundario btn-mini" style="display:none;">Ler da pasta</button>
+      </div>
+    </section>
+
+    <section class="search-bar-wrap" aria-label="Busca de pacientes">
+      <div class="search-input-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar por nome, CPF, RG, responsável, telefone, e-mail, endereço, produto, médico ou CRM…"
+          aria-label="Buscar paciente"
+          autocomplete="off"
+        />
+        <button type="button" id="btnClearSearch" class="search-clear" title="Limpar busca" style="display:none;">✕</button>
+      </div>
+      <div id="searchCounter" class="search-counter" aria-live="polite">0 de 0 pacientes</div>
+      <button type="button" id="btnNovoPaciente" class="btn-primario">Novo paciente</button>
+      <div id="acoesFichaTop" class="acoes-ficha-top" aria-label="Ações da ficha selecionada"></div>
+    </section>
+
+    <section class="summary-strip" aria-label="Resumo e filtros rápidos">
+      <button type="button" class="summary-card ativo" data-filtro="todos">
+        <span class="summary-card-num" id="statTotal">0</span>
+        <span class="summary-card-label">Total</span>
+      </button>
+      <button type="button" class="summary-card" data-filtro="com_responsavel">
+        <span class="summary-card-num" id="statResp">0</span>
+        <span class="summary-card-label">Com responsável</span>
+      </button>
+      <button type="button" class="summary-card" data-filtro="sem_cpf">
+        <span class="summary-card-num" id="statSemCpf">0</span>
+        <span class="summary-card-label">Sem CPF</span>
+      </button>
+      <button type="button" class="summary-card" data-filtro="sem_celular">
+        <span class="summary-card-num" id="statSemCel">0</span>
+        <span class="summary-card-label">Sem telefone</span>
+      </button>
+      <button type="button" class="summary-card" data-filtro="sem_email">
+        <span class="summary-card-num" id="statSemEmail">0</span>
+        <span class="summary-card-label">Sem e-mail</span>
+      </button>
+      <button type="button" class="summary-card" data-filtro="sem_medico">
+        <span class="summary-card-num" id="statSemMedico">0</span>
+        <span class="summary-card-label">Sem médico</span>
+      </button>
+      <button type="button" class="summary-card" data-filtro="recompra" title="Produto acabando em até 15 dias ou já vencido">
+        <span class="summary-card-num" id="statRecompra">0</span>
+        <span class="summary-card-label">Recompra</span>
+      </button>
+      <button type="button" class="summary-card" data-filtro="anvisa_alerta" title="Autorização da ANVISA vencida ou vencendo em até 30 dias">
+        <span class="summary-card-num" id="statAnvisa">0</span>
+        <span class="summary-card-label">ANVISA vencida / a vencer</span>
+      </button>
+    </section>
+
+    <div id="anvisaAnosBar" class="anvisa-anos" hidden aria-label="Filtrar ANVISA por ano de validade"></div>
+
+    <main class="workspace">
+      <aside class="sidebar" aria-label="Lista de pacientes">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Pacientes</span>
+          <span id="filtroAtivoTag" style="font-size:10.5px; font-weight:600; color:var(--texto-secundario);">TODOS</span>
+        </div>
+        <div id="patientList" class="patient-list" role="listbox" aria-label="Pacientes filtrados"></div>
+      </aside>
+
+      <section class="detail-pane" id="detailPane" aria-label="Ficha do paciente"></section>
+    </main>
+
+    <footer class="footer-lgpd">
+      <span>Privacidade e LGPD: os dados permanecem exclusivamente no seu computador (apenas o CEP é consultado online).</span>
+      <span id="footerStats">Base local pronta</span>
+    </footer>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBox" class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Título</h3>
+        <button type="button" id="btnModalClose" class="btn-mini btn-secundario">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <input type="file" id="hiddenFileInput" accept=".xlsx,.xls,.csv,.json" style="display:none;" />
+  <input type="file" id="hiddenFullBackupInput" accept=".backup,.zip,application/zip" style="display:none;" />
+  <input type="file" id="hiddenMedicosInput" accept=".xlsx,.xls,.csv" style="display:none;" />
+  <input type="file" id="hiddenLogoInput" accept="image/*" style="display:none;" />
+  <input type="file" id="hiddenDocInput" accept="image/*,application/pdf,.pdf" style="display:none;" />
+
+  <script src="../capa/js/pasta-sistemas.js"></script>
+<script src="../capa/js/onedrive-config.js"></script>
+<script src="../capa/js/onedrive-nuvem.js"></script>
+  <script src="../capa/js/busca-inteligente.js"></script>
+<script src="js/01-carmens-sistema-parte1.js"></script>
+<script src="js/02-carmens-sistema-parte2.js"></script>
+<script src="js/03-carmens-sistema-parte3.js"></script>
+<script src="js/04-carmens-sistema-parte4.js"></script>
+<script src="js/05-schibelgs-indicadores-de-comissao-do-car.js"></script>
+<script src="bibliotecas/noble-ciphers-aes.js"></script>
+<script src="js/06-schibelgs-carmen-s-criptografia-dos-dado.js"></script>
+<script src="js/07-schibelgs-carmen-s-aberto-em-outro-compu.js"></script>
+<script src="js/08-carmens-historico-de-compras.js"></script>
+<!-- papel timbrado da Schibelgs em toda impressão / PDF -->
+<script src="../capa/js/timbrado.js"></script>
+<!-- aviso "✓ Item salvo" a cada modificação gravada -->
+<script src="../capa/js/item-salvo.js"></script>
+</body>
+</html>

@@ -209,5 +209,5 @@
     PS.guardar = async (h) => !!(h && h._nuvem);
     PS.escolher = () => window.showDirectoryPicker();
   }
-  window.SCHIBELGS_NUVEM = { ativo: true, entrar, sair, receber, acesso, raiz, reviver, logado: () => !!lerTok() };
+  window.SCHIBELGS_NUVEM = { ativo: true, entrar, sair, receber, acesso, raiz, reviver, logado: () => !!lerTok(), Arquivo, Pasta }; // Arquivo: o Carmen's aplica nele a criptografia dos pacientes
 })();
