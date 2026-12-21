@@ -79,3 +79,21 @@
 @media print {
   .workspace { grid-template-columns: 1fr; }
 }
+
+/* ---------- celular (até 720px de largura) — 21/12/2026, pedido do usuário ----------
+   A regra .workspace do topo deste arquivo deixava lista e ficha lado a lado também no
+   iPhone (a ficha ficava espremida e cortada). No celular: uma coluna, lista em cima
+   (rolável) e a ficha embaixo; campos um por linha. */
+@media (max-width: 720px) {
+  .app-shell { height: auto; min-height: 100vh; overflow: visible; }
+  .workspace { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .sidebar { max-height: 42vh; border-right: none; border-bottom: 1px solid var(--borda); }
+  .detail-pane { overflow: visible; padding: 12px 12px 28px; min-width: 0; }
+  .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 12px; gap: 8px; }
+  .summary-card { min-width: 0; }
+  .ficha-grid,
+  .fields-row, .fields-row.cols-3, .fields-row.linha-nome-nascimento,
+  .linha-cpf-rg, .linha-resp { grid-template-columns: minmax(0, 1fr); }
+  .field-group, .field-control-wrap, .field-value-box { min-width: 0; max-width: 100%; }
+  .topbar, .search-bar-wrap, .folder-bar { padding-left: 12px; padding-right: 12px; }
+}
