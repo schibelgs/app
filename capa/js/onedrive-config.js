@@ -7,7 +7,7 @@
    Não é senha: este número pode ficar no arquivo sem problema.
    ===================================================================== */
 window.SCHIBELGS_NUVEM_CONFIG = {
-  clientId: '',
+  clientId: '66cc38e8-06bd-4dd9-a06d-176e643bebbd', // cadastro 'app' no Diretório Padrão (21/12/2026)
   /* consumers = conta Microsoft pessoal (Outlook/Hotmail ou e-mail próprio) */
   tenant: 'consumers',
   /* caminho a partir da pasta Documentos do OneDrive */
