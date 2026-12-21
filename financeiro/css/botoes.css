@@ -1,0 +1,49 @@
+/* =====================================================================
+   BOTÕES DO FINANCEIRO (14/12/2026): padrão único, igual ao da aba Despesas.
+   Mesma ação = mesma cor e mesmo ícone em todas as abas e janelas.
+   Botão novo sem regra aqui fica CINZA (nunca branco); para dar cor, acrescente-o no grupo da função dele.
+     azul-marinho: principal (novo, salvar, importar)   verde: pagar / aplicar      laranja: desfazer / cancelar / resgatar
+     roxo: códigos     verde-azulado: documentos e arquivos     ciano: ver          amarelo: editar
+     azul: duplicar, copiar, mover, transferir, restaurar       cinza: histórico e demais       vermelho: excluir
+   ===================================================================== */
+.btn,.btn.btn-o,.btn.btn-o:hover{color:#fff;border:1px solid transparent}
+.btn{font-weight:800;border-radius:8px;text-shadow:0 1px 1px rgba(0,0,0,.18);box-shadow:0 2px 6px rgba(0,0,0,.14);transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:disabled,.btn:disabled:hover{transform:none;filter:none}
+.btn.btn-sm{padding:4px 8px;font-size:12px;line-height:1.35}
+.btn.btn-o{background:linear-gradient(120deg,#475569,#64748B)}
+
+/* azul-marinho: criar */
+.btn#novaRecPR,.btn#catNovaDesp,.btn#catNovaRec,.btn#bkSincronizar{background:var(--pri)}
+/* verde: pagar */
+.btn[data-ac="pagar"],.btn[data-pagbol],.btn[data-fat],.btn[data-pagar],.btn#bPag,.btn#bfPag,.btn#bpOk,.btn#fpOk,.btn#rvAplicar{background:linear-gradient(120deg,#16A34A,#22C55E)}
+.btn[data-ac="pagar"]::before,.btn[data-pagbol]::before,.btn#bPag::before,.btn#bpOk::before{content:"💸 "}
+.btn[data-fat]::before,.btn[data-pagar]::before,.btn#bfPag::before,.btn#fpOk::before{content:"💳 "}
+/* laranja: voltar atrás */
+.btn[data-ac="despag"],.btn[data-cancag],.btn[data-estornar],.btn[data-desfazer],.btn#bDesf,.btn#dzOk,.btn#bkDesfazer,.btn#rvResgatar,.btn#adcPad{background:linear-gradient(120deg,#EA580C,#F97316)}
+.btn[data-ac="despag"]::before,.btn[data-cancag]::before,.btn[data-estornar]::before,.btn#bDesf::before,.btn#dzOk::before,.btn#adcPad::before{content:"↩️ "}
+/* roxo: códigos */
+.btn[data-ac="cod"],.btn[data-cod],.btn[data-codfat]{background:linear-gradient(120deg,#7C3AED,#A855F7)}
+.btn[data-ac="cod"]::before,.btn[data-cod]::before,.btn[data-codfat]::before{content:"🔢 "}
+/* verde-azulado: documentos e arquivos */
+.btn[data-pdfbol],.btn[data-ac="fatpdf"],.btn[data-ac="nota"],.btn[data-pdffat],.btn[data-pdfguardar],.btn[data-doc],.btn#impNota,.btn#prImportar,.btn#ktImportar,.btn#bkDocsFaltam,.btn#bkPasta,.btn#rlCsv,.btn#rlXlsx,.btn#ntAba,.btn#ntBaixar{background:linear-gradient(120deg,#0F766E,#14A89A)}
+.btn[data-doc^="baixar"]::before,.btn#ntBaixar::before{content:"⬇️ "}
+.btn#ntAba::before{content:"📄 "}
+.btn#bkPasta::before{content:"📁 "}
+/* ciano: ver */
+.btn[data-ac="fatura"],.btn[data-verfat],.btn[data-calver],.btn[data-ir],.btn#ktDash,.btn#ktPlanilha{background:linear-gradient(120deg,#0891B2,#06B6D4)}
+.btn[data-ac="fatura"]::before,.btn[data-verfat]::before,.btn[data-calver]::before,.btn[data-ir]::before{content:"👀 "}
+/* amarelo: editar */
+.btn[data-ac="editar"],.btn[data-k="editar"],.btn[data-ed],.btn[data-tred],.btn[data-sied],.btn[data-ren],.btn#rvEditar,.btn#adConfig,
+.btn.btn-o[data-ac="editar"]:hover,.btn.btn-o[data-k="editar"]:hover,.btn.btn-o[data-ed]:hover,.btn.btn-o[data-tred]:hover,.btn.btn-o[data-sied]:hover,.btn.btn-o[data-ren]:hover{background:linear-gradient(120deg,#F59E0B,#FBBF24);color:#3B2600;text-shadow:none}
+.btn[data-ac="editar"]::before,.btn[data-k="editar"]::before,.btn[data-ed]::before,.btn[data-tred]::before,.btn[data-sied]::before,.btn[data-ren]::before,.btn#rvEditar::before{content:"✏️ "}
+/* azul: duplicar, copiar, mover, transferir, restaurar */
+.btn[data-ac="duplicar"],.btn[data-copiar],.btn[data-mover],.btn[data-restaurar],.btn[data-nat],.btn#ccTransf,.btn#bkRestaurar{background:linear-gradient(120deg,#2563EB,#3B82F6)}
+.btn[data-ac="duplicar"]::before,.btn[data-copiar]::before{content:"📋 "}
+.btn[data-restaurar]::before,.btn#bkRestaurar::before{content:"♻️ "}
+/* cinza: histórico */
+.btn[data-ac="hist"]::before{content:"🕘 "}
+/* vermelho: excluir */
+.btn.btn-danger,.btn[data-ac="excluir"],.btn[data-trex],.btn[data-siex],.btn[data-esq],.btn#e1{background:linear-gradient(120deg,#DC2626,#F43F5E)}
+.btn[data-ac="excluir"]::before,.btn[data-trex]::before,.btn[data-siex]::before,.btn[data-esq]::before{content:"🗑️ "}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover{transition:none;transform:none}}

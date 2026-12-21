@@ -1,0 +1,438 @@
+/* =====================================================================
+   SCHIBELGS – FINANCEIRO · financeiro.css
+   Usa a mesma base visual dos sistemas (style.css, igual ao da Injex)
+   com as cores da Schibelgs (azul #1E4FA3 e verde #2E8B3E, as mesmas do
+   papel timbrado) e as peças próprias do Financeiro.
+   ===================================================================== */
+:root{
+  --pri:#1E4FA3; --pri-esc:#143A7A; --pri-cl:#E6EDF8; --pri-cl2:#F4F7FC;
+  --navy:#0E2148; --navy2:#16305F; --verde:#2E8B3E; --verde-cl:#E6F4E9;
+  --x-friso:linear-gradient(90deg,var(--pri) 0 70%,var(--verde) 70% 100%);
+}
+.btn-p{background:linear-gradient(120deg,var(--pri),#2A63C2)}
+.btn-p:hover{background:linear-gradient(120deg,var(--pri-esc),var(--pri))}
+.kpi.k-dest{background-image:linear-gradient(135deg,var(--navy) 0%,var(--pri) 100%)}
+.mast-logo img{height:40px}
+/* cores das abas */
+.nav a[data-p=painel]{--tc:#8FB0FF}.nav a[data-p=despesas]{--tc:#FF8A80}.nav a[data-p=receitas]{--tc:#7DDC8F}.nav a[data-p=pagar]{--tc:#FFD166}
+.nav a[data-p=cartoes]{--tc:#C9A7FF}.nav a[data-p=contas]{--tc:#5FD3EE}.nav a[data-p=relatorios]{--tc:#A8C5FF}.nav a[data-p=cadastros]{--tc:#FF9FD0}.nav a[data-p=backup]{--tc:#F2D457}
+#p-painel{--pc:var(--pri)}#p-despesas{--pc:#C8261B}#p-receitas{--pc:var(--verde)}#p-pagar{--pc:#B86E00}#p-cartoes{--pc:#6919B2}#p-contas{--pc:#0B6E8C}#p-relatorios{--pc:var(--pri)}#p-cadastros{--pc:#C81788}#p-backup{--pc:#6D5F0C}
+/* 11/12/2026: abas no mesmo formato dos outros sistemas (antes o padding sem altura cortava o texto) */
+.nav a[data-p=painel]{--tcf:#2F5BEA}.nav a[data-p=despesas]{--tcf:#C8261B}.nav a[data-p=receitas]{--tcf:#2E8B3E}.nav a[data-p=pagar]{--tcf:#B86E00}
+.nav a[data-p=cartoes]{--tcf:#6919B2}.nav a[data-p=contas]{--tcf:#0B6E8C}.nav a[data-p=relatorios]{--tcf:#1E4FA3}.nav a[data-p=cadastros]{--tcf:#C81788}.nav a[data-p=backup]{--tcf:#A8850A}
+@media (min-width:721px){.nav{flex-wrap:wrap;row-gap:4px}.nav a{padding:10px 14px 12px}}
+@media (min-width:721px) and (max-width:1100px){.nav{gap:1px}.nav a{padding:8px 7px 10px;font-size:12.5px;gap:5px}}
+
+/* ---------- topo: pesquisa e botões ---------- */
+.busca{position:relative;flex:0 1 380px;min-width:160px}
+.busca input{width:100%;border:1px solid #C9D1DF;border-radius:var(--r);padding:8px 12px;background:#F7F9FC}
+.busca input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-cl);background:#fff}
+.busca-res{position:absolute;top:calc(100% + 6px);left:0;width:min(560px,92vw);max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--div);border-radius:8px;box-shadow:0 18px 50px rgba(14,33,72,.22);z-index:60}
+.busca-res button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--div2);background:#fff;padding:10px 14px}
+.busca-res button:hover,.busca-res button:focus{background:var(--pri-cl2)}
+.busca-res small{display:block;color:var(--muted);font-size:11.5px}
+.busca-res .num{white-space:nowrap;font-weight:650}
+.chip-btn.rapido{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip-btn.rapido:hover{background:#25733A}
+.fab{display:none;position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;background:var(--verde);color:#fff;font-size:26px;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:45}
+
+/* ---------- indicadores ---------- */
+.fin-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fff;border:1px solid var(--div);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.fin-kpis .kpi{border-right:1px solid var(--div2)}
+.fin-kpis .kpi .val{font-size:24px}
+.fin-kpis .kpi.k-dest .val{font-size:26px}
+.kpi.k-rec{--k:var(--verde)}.kpi.k-rec .val{color:#1F6B2D}
+.kpi.k-desp{--k:#C8261B}.kpi.k-desp .val{color:#9E1B12}
+.kpi.k-prev{--k:#B86E00;background:repeating-linear-gradient(135deg,#fff 0 10px,#FFFBF2 10px 20px)}.kpi.k-prev .val{color:#8F5400}
+.kpi.k-alerta{--k:#C8261B;background:#FFF6F5}.kpi.k-alerta .val{color:#C8261B}
+.kpi .hint b{font-weight:650;color:var(--txt)}
+.kpi.k-dest .hint b{color:#fff}
+
+/* ---------- gráficos ---------- */
+.gr{width:100%;height:auto;display:block}
+.gr-grade{stroke:#E3E8F0;stroke-width:1}.gr-grade.zero{stroke:#9AA6B8}
+.gr-eixo{font-size:11px;fill:#5B6476;font-family:inherit}
+.gr-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--muted)}
+.gr-leg span{display:inline-flex;align-items:center;gap:6px}
+.gr-leg i{width:14px;height:10px;border-radius:2px;background:var(--c);display:inline-block}
+.gr-leg i.prev{background:repeating-linear-gradient(45deg,var(--c) 0 2px,transparent 2px 5px);border:1px solid var(--c)}
+.hb{display:flex;flex-direction:column;gap:8px}
+.hb-l{display:grid;grid-template-columns:minmax(90px,180px) 1fr minmax(110px,auto);gap:10px;align-items:center;font-size:13px}
+.hb-r{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-b{display:flex;flex-direction:column;gap:2px;background:#F3F5F9;border-radius:3px;padding:2px}
+.hb-b i{display:block;height:9px;border-radius:2px;min-width:2px}
+.hb-b i.prev{background:repeating-linear-gradient(45deg,var(--c) 0 2px,transparent 2px 5px);border:1px solid var(--c)}
+.hb-v small{display:block;color:#8F5400;font-size:11px}
+
+/* ---------- tabelas e listas ---------- */
+tr.cancelado td{color:#8A93A4;text-decoration:line-through;text-decoration-color:#C4CAD4}
+tr.cancelado td.acoes,tr.cancelado td .chip{text-decoration:none}
+tr.estornado td{color:#8A93A4;text-decoration:line-through}
+tr.estornado td:last-child,tr.estornado td small{text-decoration:none}
+.info-grid{margin-bottom:0}
+.anexos{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 8px}
+.anexo{display:inline-flex;align-items:center;gap:6px;background:var(--pri-cl2);border:1px solid var(--div);border-radius:var(--r);padding:3px 8px}
+input.grande{font-size:24px!important;font-weight:650;padding:10px 12px!important}
+.filtros{gap:8px}
+.filtros label{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- cartões ---------- */
+.kt-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.kt-card{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--div);border-radius:10px;padding:16px 18px;background:linear-gradient(135deg,#fff,#F4F1FC);box-shadow:var(--sh)}
+.kt-card.on{border-color:#6919B2;box-shadow:0 0 0 3px #ECE4FB}
+.kt-card.inativo{opacity:.6}
+.kt-nome{font-weight:700;color:var(--navy);font-size:15px}
+.kt-dias{font-size:12px;color:var(--muted)}
+.kt-val{font-size:22px;font-weight:650;color:#4B1585;margin-top:6px}
+.kt-val small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.kt-lim{display:block;height:6px;background:#E8E2F5;border-radius:3px;overflow:hidden;margin-top:6px}
+.kt-lim i{display:block;height:100%;background:#6919B2}
+
+/* ---------- relatório ---------- */
+#rlTitulo h2{font-size:18px;color:var(--navy)}
+
+/* ---------- responsivo ---------- */
+@media(max-width:1700px){.tabs .crumb{display:none}}
+@media(max-width:1500px){.fin-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.fin-kpis .kpi{border-bottom:1px solid var(--div2)}.mast-tit small{display:none}#saveState{display:none}}
+@media(max-width:1200px){.busca{flex-basis:240px}.chip-btn.rapido{font-size:0;padding:6px 10px}.chip-btn.rapido::before{content:"⚡";font-size:14px}}
+@media(max-width:900px){
+  .mast-in{flex-wrap:wrap;height:auto;padding:8px 12px;row-gap:8px}
+  .busca{order:10;flex:1 1 100%}
+  .mast-logo img{height:32px}
+  .fin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fab{display:block}
+  .chip-btn.rapido{display:none}
+  .rodape{padding-bottom:90px}
+}
+@media(max-width:640px){
+  .fin-kpis{grid-template-columns:1fr}
+  .page tbody tr:has(td[data-r]){display:block;border-bottom:1px solid var(--div);padding:6px 0}
+  .page table:has(td[data-r]) thead{display:none}
+  .page tbody tr:has(td[data-r]) td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 12px;text-align:right}
+  .page tbody tr:has(td[data-r]) td[data-r]::before{content:attr(data-r);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;text-align:left;flex-shrink:0}
+  .page tbody tr:has(td[data-r]) td.acoes{justify-content:flex-start;flex-wrap:wrap;gap:4px}
+  .page table:has(td[data-r]) tfoot tr{display:flex;flex-wrap:wrap;justify-content:space-between}
+  .page table:has(td[data-r]) tfoot td{border:0}
+  .page table:has(td[data-r]) tfoot td:empty{display:none}
+  .hb-l{grid-template-columns:1fr auto}.hb-b{grid-column:1/-1;order:3}
+  .mast-capa span{display:none}
+  .filtros>*{flex:1 1 100%}
+  .filtros input,.filtros select{width:100%}
+}
+
+/* ---------- impressão / PDF (o timbrado entra pelas margens: capa/js/timbrado.js) ---------- */
+@media print{
+  .fab,.busca,#abaLock,.toast,.schibelgs-item-salvo{display:none!important}
+  body.imprimindo-rel .page:not(#p-relatorios){display:none!important}
+  body.imprimindo-rel #p-relatorios .page-h,body.imprimindo-rel #p-relatorios > .card:first-of-type{display:none!important}
+  body.imprimindo-rel .rel-impresso{border:0;margin:0}
+  .page{padding:0}
+  .tbl-wrap{overflow:visible}
+  th{position:static}
+  table{font-size:9pt}
+  td,th{padding:4px 5px}
+  tfoot td{background:#E6EDF8!important;color:#0E2148!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* 11/12/2026: categorias em árvore e receitas por empresa */
+.tbl-cat tr.cat-grupo td{background:#F7F9FD}
+.tbl-cat tr.cat-sub td:first-child{padding-left:22px}
+.tbl-cat td.acoes{white-space:normal}
+.tbl-cat td.acoes .btn{margin:2px 0}
+#rlTabela tr.total td{font-weight:700;background:#F3F5F8;border-top:2px solid var(--div)}
+#rlTabela tr.destaque td{font-weight:650}
+
+/* ---------- importar fatura (11/12/2026): tabela de conferência sem rolagem para o lado ---------- */
+.tbl-imp{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl-imp th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:2px solid var(--div);background:#F3F5F9;position:sticky;top:-18px;z-index:3;box-shadow:0 -18px 0 #fff} /* cobre a margem de cima da janela ao rolar */
+.tbl-imp td{padding:6px;border-bottom:1px solid var(--div);vertical-align:top;overflow-wrap:anywhere}
+.tbl-imp td.num,.tbl-imp th.num{text-align:right;white-space:nowrap}
+.tbl-imp select{width:100%;min-width:0;max-width:220px;font-size:12px;padding:4px 6px}
+.tbl-imp .in-entrou{width:138px;font-size:12.5px;padding:4px 6px}
+.tbl-imp tr.cancelado td{color:var(--muted);text-decoration:line-through}
+.tbl-imp tr.cancelado td select,.tbl-imp tr.cancelado td:last-child{text-decoration:none}
+@media(max-width:1100px){
+  .tbl-imp thead{display:none}
+  .tbl-imp tbody tr{display:block;border-bottom:1px solid var(--div);padding:6px 0}
+  .tbl-imp tbody td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 8px;text-align:right}
+  .tbl-imp tbody td[data-r]::before{content:attr(data-r);font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;text-align:left;flex-shrink:0}
+  .tbl-imp td:empty{display:none}
+  .tbl-imp select{max-width:60%}
+}
+.tbl-imp .if-desc{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.tbl-imp .if-desc input{width:100%;max-width:260px;font-size:12.5px;padding:4px 6px}
+@media(max-width:1100px){.tbl-imp .if-desc{align-items:flex-end;text-align:right}}
+/* cartões: gráfico de linha ao lado dos cartões (11/12/2026) */
+.kt-topo{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.2fr);gap:16px;align-items:start}
+.kt-topo .kt-grade{grid-template-columns:1fr}
+.kt-graf{padding:14px 18px;min-width:0}
+.kt-graf .card-h{padding:0 0 8px}
+@media(max-width:900px){.kt-topo{grid-template-columns:1fr}.kt-topo .kt-grade{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.kt-graf .gr{max-height:300px}
+.btn:disabled,.btn[disabled]{opacity:.5;cursor:not-allowed}
+/* sistema simples (11/12/2026): escolha da forma de pagamento */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 90px;padding:10px 12px;border:1px solid var(--div);border-radius:8px;background:#fff;font-weight:650;font-size:14px;cursor:pointer;color:var(--txt)}
+.seg button.on{border-color:var(--pri);background:var(--pri-cl);color:var(--pri-esc);box-shadow:0 0 0 2px var(--pri-cl)}
+.seg button:disabled{opacity:.55;cursor:not-allowed}
+tr.futuro td{color:var(--muted)}
+/* boletos importados (11/12/2026): códigos para copiar */
+.bo-cod{flex:1 1 auto;min-width:0;word-break:break-all;background:var(--pri-cl2);border:1px solid var(--div);border-radius:6px;padding:8px 10px;font-size:12.5px;line-height:1.45}
+.bo-barras{display:block;width:100%;max-width:100%;height:64px;border:1px solid var(--div);border-radius:6px;background:#fff;padding:6px 0}
+.bo-qr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.bo-qr img{width:180px;height:180px;image-rendering:pixelated;border:1px solid var(--div);border-radius:6px;background:#fff}
+
+/* cores dos botões: agora todas em css/botoes.css (14/12/2026) */
+
+/* ---------- lembretes (etiquetas de situação) com cores vivas (11/12/2026) ---------- */
+.tbl-lanc td[data-r="Data"] .chip,#prLista .chip{color:#fff;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.3px;text-shadow:0 1px 1px rgba(0,0,0,.18);box-shadow:0 2px 5px rgba(0,0,0,.14)}
+.tbl-lanc td[data-r="Data"] .c-war,#prLista .c-war{background:linear-gradient(120deg,#F97316,#FB923C)}
+.tbl-lanc td[data-r="Data"] .c-err,#prLista .c-err{background:linear-gradient(120deg,#DC2626,#F43F5E);animation:lembrete-pulsa 1.6s ease-in-out infinite}
+.tbl-lanc td[data-r="Data"] .c-suc,#prLista .c-suc{background:linear-gradient(120deg,#16A34A,#22C55E)}
+.tbl-lanc td[data-r="Data"] .c-inf,#prLista .c-inf{background:linear-gradient(120deg,#0284C7,#38BDF8)}
+.tbl-lanc td[data-r="Data"] .c-pri,#prLista .c-pri{background:linear-gradient(120deg,#4F46E5,#8B5CF6)}
+.tbl-lanc td[data-r="Data"] .c-neu,#prLista .c-neu{background:linear-gradient(120deg,#64748B,#94A3B8)}
+@keyframes lembrete-pulsa{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}50%{box-shadow:0 0 0 6px rgba(220,38,38,0)}}
+@media (prefers-reduced-motion:reduce){.tbl-lanc td[data-r="Data"] .c-err,#prLista .c-err{animation:none}}
+
+/* =====================================================================
+   TEMA "SmartLedger" (11/12/2026) — pedido do usuário: usar as cores da página
+   smartledger.ai/user-by-roles/cfo-chief-financial-officers.
+   Paleta tirada da página: azul-marinho #192F5F (principal), marinho escuro #101A45,
+   fundo #F8F9FC / #F4F6FB, bordas #E5E9F2, laranja de destaque #FD752D (#C2410C para texto),
+   verde #1F7A5C, vermelho #C0392B. Só visual: não muda cálculo nenhum.
+   O timbre dos impressos (capa/js/timbrado.js) continua o da Schibelgs.
+   Para voltar às cores antigas: apagar este bloco (backup em backups/financeiro-cores-smartledger-2026-12-11).
+   ===================================================================== */
+:root{
+  --pri:#192F5F; --pri-esc:#101A45; --pri-cl:#EEF2FA; --pri-cl2:#F4F6FB;
+  --navy:#192F5F; --navy2:#18275E;
+  --bg:#F8F9FC; --div:#E5E9F2; --div2:#EEF0F6; --txt:#2B3140; --muted:#5F6673;
+  --lar:#FD752D; --lar-esc:#C2410C; --lar-cl:#FFF3EC;
+  --verde:#1F7A5C; --verde-cl:#E6F3EE;
+  --suc:#1F7A5C; --suc-cl:#E6F3EE; --err:#C0392B; --err-cl:#FBEBE9;
+  --r:10px; --sh:0 1px 2px rgba(25,47,95,.05),0 4px 14px rgba(25,47,95,.04);
+  --x-friso:linear-gradient(90deg,var(--pri) 0 72%,var(--lar) 72% 100%);
+}
+body{font-family:Inter,"Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif}
+h1,h3{color:var(--navy)}
+h4{color:var(--navy)}
+/* topo e abas: marinho como o destaque da página */
+.mast{box-shadow:0 1px 0 var(--div),0 6px 20px rgba(25,47,95,.06)}
+.mast-capa{background:var(--navy);border-color:var(--navy)}
+.mast-capa:hover{background:var(--pri-esc);border-color:var(--pri-esc)}
+.tabs{background:var(--pri-esc);background-image:linear-gradient(90deg,#101A45 0%,#192F5F 100%)}
+.nav a[data-p]{--tc:#C9D3EA;--tcf:var(--lar)}
+.nav a.on .ico{color:var(--lar)}
+/* cada tela: detalhe em laranja, títulos em marinho */
+#p-painel,#p-despesas,#p-receitas,#p-pagar,#p-cartoes,#p-contas,#p-relatorios,#p-cadastros,#p-backup{--pc:var(--lar)}
+.eyebrow{color:var(--lar-esc)}
+.page th{border-bottom-color:var(--navy)}
+th{background:var(--pri-cl2);color:var(--navy)}
+.card{border-color:var(--div)}
+/* botões: marinho sólido (como "Start Free"), contorno branco com texto marinho (como "Book a Demo") */
+.btn-p{background:var(--pri)}
+.btn-p:hover{background:var(--pri-esc)}
+.btn-o{border-color:#D5DCEA;color:var(--navy)}
+.btn-o:hover{border-color:var(--navy);color:var(--navy);background:var(--pri-cl2)}
+/* lançamento rápido e botão flutuante: laranja de destaque */
+.chip-btn.rapido{background:var(--lar);border-color:var(--lar);color:#101A45}
+.chip-btn.rapido:hover{background:#FB8A4E;border-color:#FB8A4E}
+.fab{background:var(--lar);color:#101A45}
+/* indicadores */
+.kpi .k-ic{background:var(--pri-cl);color:var(--pri)}
+.kpi.k-dest{background-image:linear-gradient(135deg,#101A45 0%,#192F5F 100%)}
+.kpi.k-rec .val{color:#17634A}
+.kpi.k-desp{--k:var(--err)}.kpi.k-desp .val{color:#A5301F}
+.kpi.k-alerta{--k:var(--err)}.kpi.k-alerta .val{color:var(--err)}
+/* destaques e foco */
+tr.destaque td{background:var(--lar-cl)}
+tr.destaque td:first-child{box-shadow:inset 4px 0 0 var(--lar)}
+.c-pri{background:var(--pri-cl)}
+.busca input{background:var(--pri-cl2);border-color:#D5DCEA}
+.busca input:focus{border-color:var(--navy);box-shadow:0 0 0 3px var(--pri-cl)}
+a{color:var(--pri)}
+/* quadros em pares: faixa marinho e laranja (antes azul e magenta) */
+.page .grid.g2 > .card{border-top-color:var(--navy)}
+.page .grid.g2 > .card:nth-child(2){border-top-color:var(--lar)}
+/* temas de cores do gráfico de Cartões (11/12/2026): --kt1 linha cheia, --kt2 tracejada (vêm do tema escolhido) */
+.kt-card{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--kt1,#6919B2) 7%,#fff))}
+.kt-card.on{border-color:var(--kt1,#6919B2);box-shadow:0 0 0 3px color-mix(in srgb,var(--kt1,#6919B2) 18%,#fff)}
+.kt-val{color:var(--kt1-txt,#4B1585)}
+.kt-lim{background:color-mix(in srgb,var(--kt1,#6919B2) 14%,#fff)}
+.kt-lim i{background:var(--kt1,#6919B2)}
+.kt-temas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0 10px;border-bottom:1px solid var(--div2);margin-bottom:6px}
+.kt-temas-rot{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
+.kt-tema{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--div);background:#fff;border-radius:999px;padding:4px 10px 4px 6px;font-size:12px;font-weight:600;color:var(--txt)}
+.kt-tema i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.kt-tema i+i{margin-right:4px}
+.kt-tema:hover{border-color:var(--navy)}
+.kt-tema.on{border-color:var(--navy);background:var(--pri-cl);box-shadow:inset 0 0 0 1px var(--navy)}
+.kt-base{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-left:4px}
+.kt-base input{width:28px;height:24px;padding:0;border:1px solid var(--div);border-radius:6px;background:none;cursor:pointer}
+@media print{.kt-temas{display:none}}
+/* trava do cartão certo na importação (11/12/2026) */
+.if-trava{border-left:4px solid var(--err)}
+.if-trava label{cursor:pointer}
+/* desfazer importação (11/12/2026) */
+.dz-op{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--div);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;overflow-wrap:anywhere}
+.dz-op:has(input:checked){border-color:var(--navy);background:var(--pri-cl2)}
+/* 11/12/2026: temas do gráfico num botão só (a lista abre ao clicar) */
+.kt-temas{position:relative;display:block;padding:0;border:0;margin:0}
+.kt-temas summary{list-style:none;cursor:pointer;gap:6px}
+.kt-temas summary::-webkit-details-marker{display:none}
+.kt-temas summary i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.kt-temas summary i+i{margin-left:-3px}
+.kt-temas[open] summary{border-color:var(--navy);background:var(--pri-cl2)}
+.kt-temas[open] .kt-seta{display:inline-block;transform:rotate(180deg)}
+.kt-temas-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:230px;max-width:calc(100vw - 40px);background:#fff;border:1px solid var(--div);border-radius:10px;box-shadow:0 14px 36px rgba(25,47,95,.18);padding:6px;display:flex;flex-direction:column;gap:2px}
+.kt-temas-menu .kt-tema{width:100%;border:0;border-radius:7px;padding:8px 10px;justify-content:flex-start;background:none;font-size:13px}
+.kt-temas-menu .kt-tema:hover{background:var(--pri-cl2)}
+.kt-temas-menu .kt-tema.on{background:var(--pri-cl);box-shadow:none}
+.kt-temas-menu .kt-tema b{margin-left:auto;color:var(--navy)}
+.kt-temas-menu .kt-base{margin:4px 0 0;padding:8px 10px 4px;border-top:1px solid var(--div2);justify-content:space-between}
+.kt-graf .card-h{flex-wrap:wrap}
+@media(max-width:560px){.kt-temas-menu{right:auto;left:0}}
+/* cartão prioritário (11/12/2026): estrela no canto do cartão */
+.kt-item{position:relative;display:flex;min-width:0}
+.kt-item .kt-card{flex:1;min-width:0;padding-right:48px}
+.kt-estrela{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--div);background:#fff;color:#8A93A6;font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.kt-estrela:hover{border-color:#E8A317;color:#C98A00}
+.kt-estrela.on{background:#FFF4D6;border-color:#E8A317;color:#C98A00}
+.kt-prio-chip{margin-left:6px;vertical-align:2px}
+/* fundo de reserva (11/12/2026) */
+.rv-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rv-kpis{grid-template-columns:1fr}}
+#rvConteudo .pos{color:var(--verde);font-weight:600}
+#rvConteudo .neg{color:var(--err);font-weight:600}
+.rv-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.rv-grade>.card{min-width:0;margin:0;display:flex;flex-direction:column}
+/* 17/12/2026: conteúdo da "Evolução do fundo" com a margem dos outros cartões e no centro */
+#rvGraf{flex:1;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:1400px){.rv-grade{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+
+/* ===== Dashboard analítico dos cartões (11/12/2026) ===== */
+.ad-btn{border-color:var(--pri);color:var(--pri);font-weight:700}
+.ad-filtros{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;padding:14px 16px}
+.ad-filtros .field{margin:0;min-width:0}
+.ad-filtros select{min-width:200px;max-width:100%}
+.ad-filtros-in{padding:0 0 12px}
+.ad-per{margin:0 0 4px auto}
+.lbl-f{display:block;font-size:12px;font-weight:600;color:var(--muted,#5B6478);margin-bottom:4px}
+.ad-seg{display:flex;flex-wrap:wrap;border:1px solid var(--div);border-radius:8px;overflow:hidden;background:#fff}
+.ad-seg button{border:0;border-right:1px solid var(--div);background:none;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--pri)}
+.ad-seg button:last-child{border-right:0}
+.ad-seg button.on{background:var(--pri);color:#fff;font-weight:700}
+.ad-alertas{display:grid;gap:8px;margin-top:14px}
+.ad-alertas .alert{margin:0}
+.ad-sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--pri);margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--lar)}
+.ad-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.ad-kpis-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ad-kpi{display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:1px solid var(--div);border-top:4px solid #192F5F;border-radius:var(--r);padding:14px 16px;cursor:pointer;font:inherit;color:inherit;min-width:0;box-shadow:var(--sh)}
+.ad-kpi:hover{border-color:#192F5F}
+.ad-kpi .lbl{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B6478}
+.ad-kpi .val{font-size:23px;font-weight:800;color:#192F5F;overflow-wrap:anywhere}
+.ad-kpi .hint{font-size:12px;color:#5B6478}
+.ad-kpi.k-ok{border-top-color:#1F7A5C}.ad-kpi.k-ok .val{color:#1F7A5C}
+.ad-kpi.k-war{border-top-color:#B86E00}
+.ad-kpi.k-err{border-top-color:#C0392B}.ad-kpi.k-err .val{color:#C0392B}
+.ad-cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ad-cc{margin:0;border-top:4px solid var(--cc);min-width:0}
+.ad-cc-h{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;overflow-wrap:anywhere}
+.ad-cc-h small{color:#5B6478}
+.ad-lim{height:9px;border-radius:9px;background:#EEF1F7;overflow:hidden}
+.ad-lim i{display:block;height:100%}
+.ad-dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0 0;font-size:13.5px}
+.ad-dl dt{color:#5B6478}.ad-dl dd{margin:0;text-align:right;font-weight:700}
+.ad-graficos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.ad-graficos>.card{margin:0;min-width:0}
+@media(min-width:1200px){.ad-graficos{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-graficos .ad-larga{grid-column:1/-1}}
+.ad-barra{cursor:pointer;outline:none}
+.ad-barra:hover rect:not([fill=transparent]),.ad-barra:focus rect:not([fill=transparent]){opacity:.82}
+.ad-ins{margin:0;padding-left:4px;list-style:none;display:grid;gap:9px}
+.ad-ins li{padding:8px 10px;border-radius:8px;background:#F4F6FB;overflow-wrap:anywhere}
+.ad-cal-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.ad-cal-nav b{min-width:150px;text-align:center}
+#p-analise .pos{color:#1F7A5C}
+#p-analise .neg{color:#C0392B}
+#p-analise .gr{display:block;width:100%;max-height:300px}
+#p-analise .ad-graficos .card-h p{max-width:62ch}
+.ad-filtros .field:has(.ad-seg){flex:0 1 auto;max-width:100%}
+.ad-seg{flex-wrap:nowrap}
+.ad-seg button{white-space:nowrap}
+@media(max-width:620px){.ad-filtros .field{flex:1 1 100%}.ad-filtros select{min-width:0;width:100%}.ad-seg{flex-wrap:wrap}.ad-seg button{flex:1 1 30%;border-bottom:1px solid var(--div)}.ad-per{margin:0}}
+.ad-filtros>.field{flex:0 0 auto}
+@media(max-width:620px){.ad-filtros>.field{flex:1 1 100%}}
+/* 11/12/2026: proporções dos cartões no dashboard (não esticar na tela larga) */
+.ad-cartoes{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.ad-cc{padding:16px 18px}
+.ad-cc-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ad-cc-t .chip{flex:0 0 auto}
+.ad-cc .ad-lim{margin-top:4px}
+.ad-cc .ad-dl{border-top:1px solid var(--div2);padding-top:10px}
+@media(max-width:420px){.ad-cartoes{grid-template-columns:minmax(0,1fr)}}
+/* 11/12/2026: proporções da página inteira do dashboard (pedido do usuário) */
+#p-analise{max-width:1480px;margin-inline:auto}
+#p-analise .ad-kpis,#p-analise .ad-kpis-3{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+#p-analise .ad-kpi .val{font-size:21px}
+#p-analise .ad-filtros select{min-width:220px}
+#p-analise .gr{max-height:none}
+#p-analise .ad-graficos .card{display:flex;flex-direction:column}
+#p-analise .hb{max-width:720px}
+#p-analise .ad-ins li{max-width:120ch}
+#p-analise .ad-alertas{max-width:1100px}
+@media(max-width:620px){#p-analise .ad-kpis,#p-analise .ad-kpis-3{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#p-analise .ad-kpi .val{font-size:19px}}
+#p-analise .ad-cartoes{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
+@media(min-width:1200px){#p-analise .ad-graficos{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}#p-analise .ad-graficos .ad-larga{grid-column:1/-1}#p-analise .ad-larga .gr{max-height:340px}}
+@media(max-width:460px){#p-analise .ad-cartoes{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1200px){#p-analise .ad-graficos{grid-template-areas:"a b" "a d" "c e";grid-template-rows:auto 1fr auto}#p-analise .ad-graficos>.card:nth-child(1){grid-area:a}#p-analise .ad-graficos>.card:nth-child(2){grid-area:b}#p-analise .ad-graficos>.card:nth-child(3){grid-area:c}#p-analise .ad-graficos>.card:nth-child(4){grid-area:d}#p-analise .ad-graficos>.card:nth-child(5){grid-area:e}#p-analise .ad-graficos .ad-larga{grid-column:auto}#p-analise .ad-larga .gr{max-height:none}}
+#p-analise #adCal,#p-analise #adParc,#p-analise .card:has(>.ad-ins){padding:14px 18px}
+#p-analise .ad-ins li{max-width:none}
+@media(min-width:1100px){#p-analise .ad-ins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#p-analise .ad-cal-nav .btn{min-width:34px;justify-content:center}
+/* 11/12/2026 (3ª correção): gráficos em pares de mesma altura e com espaço interno; o desenho usa a largura real do quadro (texto sempre do mesmo tamanho) */
+#p-analise .ad-graficos>.card>[id^="adG"]{padding:8px 18px 14px}
+#p-analise .ad-graficos .hb{max-width:none}
+@media(min-width:1200px){#p-analise .ad-graficos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a c" "b d" "e e";grid-template-rows:auto;align-items:stretch}#p-analise .ad-graficos>.card:nth-child(1){grid-area:a}#p-analise .ad-graficos>.card:nth-child(2){grid-area:b}#p-analise .ad-graficos>.card:nth-child(3){grid-area:c}#p-analise .ad-graficos>.card:nth-child(4){grid-area:d}#p-analise .ad-graficos>.card:nth-child(5){grid-area:e}}
+/* 11/12/2026: dashboard em tela cheia, adaptativo (pedido do usuário) */
+#p-analise.page,#p-analise{max-width:none;width:100%;margin:0;padding:24px clamp(14px,2vw,40px) 40px}
+#p-analise .ad-kpis,#p-analise .ad-kpis-3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#p-analise .ad-alertas{max-width:none}
+#p-analise .ad-cartoes{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+@media(min-width:2200px){#p-analise .ad-kpi .val{font-size:24px}}
+@media(max-width:620px){#p-analise .ad-kpis,#p-analise .ad-kpis-3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:460px){#p-analise .ad-cartoes{grid-template-columns:minmax(0,1fr)}}
+/* 11/12/2026: todo o sistema financeiro na largura toda da tela, adaptativo (pedido do usuário) */
+:root{--largura:none}
+.mast-in{padding-inline:clamp(14px,2vw,40px)}
+.tabs-in{padding-inline:clamp(10px,1.6vw,32px)}
+.page{padding-inline:clamp(14px,2vw,40px)}
+.rodape{padding-inline:clamp(14px,2vw,40px)}
+@media(max-width:900px){.page{padding-inline:18px}}
+
+/* 12/12/2026: cópia da nota fiscal aberta dentro do sistema */
+.nota-ver{background:#e9edf5;text-align:center}
+.nota-ver canvas{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto 14px;background:#fff;box-shadow:0 2px 12px rgba(11,20,55,.18)}
+.nota-pe{flex-wrap:wrap}
+.nota-dica{margin-right:auto;align-self:center}
+.fc-res{list-style:none;margin:10px 0 0;padding:0}.fc-res li{padding:8px 0;border-top:1px solid #e3e8f2;overflow-wrap:anywhere}.fc-suc b{color:#1E7B34}.fc-err b,.fc-war b{color:#B3261E}
+
+/* cores dos botões: agora todas em css/botoes.css (14/12/2026) */
+/* a etiqueta "pago dd/mm/aaaa" desce para a linha de baixo quando não cabe ao lado da data */
+.tbl-lanc td.nowrap[data-r="Data"]{white-space:normal!important}
+.tbl-lanc td[data-r="Data"] .chip{white-space:nowrap}
+/* 14/12/2026: lista mais compacta; em tela larga, a data com a etiqueta e todos os botões ficam numa linha só */
+.tbl-lanc td.acoes .btn{padding:4px 8px;font-size:12px;min-height:0;line-height:1.35;border-radius:8px}
+.tbl-lanc td[data-r="Data"] .chip{padding:2px 8px;font-size:11px}
+.tbl-lanc td[data-r="Data"] .c-err{white-space:normal}
+@media (min-width:761px) and (max-width:1499px){.tbl-lanc td.acoes{min-width:225px}}
+@media (min-width:1500px){
+  .tbl-lanc td[data-r="Data"] .c-err{white-space:nowrap}
+  .tbl-lanc td.nowrap[data-r="Data"]{white-space:nowrap!important}
+  .tbl-lanc td.acoes{white-space:nowrap;width:1%}
+  .tbl-lanc th,.tbl-lanc td{padding-left:8px;padding-right:8px}
+}
+
+/* 14/12/2026: no celular, o comparativo do Painel cabe na largura */
+@media(max-width:640px){#gComp th,#gComp td{padding:7px 5px;font-size:11.5px;overflow-wrap:anywhere}}

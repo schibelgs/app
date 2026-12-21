@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Financeiro · Schibelgs</title>
+<link rel="icon" href="../capa/imagens/aba-financeiro.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#192F5F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Financeiro">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/financeiro.css">
+<link rel="stylesheet" href="css/botoes.css">
+</head>
+<body>
+
+<!-- ícones (linha fina, cor do texto) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="t-painel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="t-desp" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+  <symbol id="t-rec" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5C16 5 14.3 4.5 12 4.5c-3 0-5 1.4-5 3.6 0 5 10 2.6 10 7.6 0 2.2-2 3.8-5 3.8-2.6 0-4.4-.8-5.3-2.5"/></symbol>
+  <symbol id="t-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="t-cartao" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="t-banco" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+  <symbol id="t-rel" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 17v-3M12 17v-6M15 17v-4"/></symbol>
+  <symbol id="t-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></symbol>
+  <symbol id="t-cofre" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M12 9v1.2M12 14.8V16M7 20v1.5M17 20v1.5"/></symbol>
+  <symbol id="t-boia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+</svg>
+
+<!-- trava de aba -->
+<div id="abaLock" class="lock hidden"><div class="box">
+  <img src="../capa/imagens/imagem-1.png" alt="Schibelgs"><h3>O Financeiro foi aberto em outra aba</h3>
+  <p class="muted mt-s">Tudo o que você fez aqui já está salvo. Continue na aba nova, ou clique abaixo para voltar a usar esta.</p>
+  <button class="btn btn-p w100 mt" id="abaUsar">Usar esta aba</button></div></div>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="mast-capa" href="../inicio.html" title="Voltar ao início"><svg class="ico"><use href="#i-voltar"/></svg><span>Início</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    <a class="mast-logo" href="#painel" data-ir="painel" title="Painel"><img src="../capa/imagens/imagem-1.png" alt="Schibelgs Representações"></a>
+    <div class="mast-sep"></div>
+    <div class="mast-tit"><b>Financeiro</b><small>SCHIBELGS REPRESENTAÇÕES LTDA</small></div>
+    <div class="busca"><input id="busca" type="search" placeholder="🔎 Pesquisar lançamentos ( / )" autocomplete="off" aria-label="Pesquisar lançamentos"><div id="buscaRes" class="busca-res hidden" role="listbox"></div></div>
+    <span class="spacer"></span>
+    <div class="row mast-st"><button class="chip-btn rapido" id="btnRapido" type="button" title="Lançar despesa (tecla N)">+ Despesa</button><button class="chip-btn salvar" id="btnSalvar" type="button" title="Salvar agora no navegador e no arquivo da pasta">💾 Salvar</button><button class="chip-btn" id="pastaChip" type="button">☁️</button><span class="chip c-pri" id="saveState">Banco local</span></div>
+  </div>
+  <nav class="tabs" aria-label="Menu do Financeiro"><div class="tabs-in">
+    <ul class="nav" id="nav">
+      <li><a href="#painel" data-p="painel"><svg class="ico"><use href="#t-painel"/></svg>Painel</a></li>
+      <li><a href="#despesas" data-p="despesas"><svg class="ico"><use href="#t-desp"/></svg>Despesas</a></li>
+      <li><a href="#receitas" data-p="receitas"><svg class="ico"><use href="#t-rec"/></svg>Receitas</a></li>
+      <li><a href="#pagar" data-p="pagar"><svg class="ico"><use href="#t-cal"/></svg>A pagar e receber <i class="badge hidden" id="bPagar"></i></a></li>
+      <li><a href="#cartoes" data-p="cartoes"><svg class="ico"><use href="#t-cartao"/></svg>Cartões</a></li>
+      <li><a href="#contas" data-p="contas"><svg class="ico"><use href="#t-banco"/></svg>Contas</a></li>
+      <li><a href="#reserva" data-p="reserva"><svg class="ico"><use href="#t-cofre"/></svg>Fundo de reserva</a></li>
+      <li><a href="#relatorios" data-p="relatorios"><svg class="ico"><use href="#t-rel"/></svg>Relatórios</a></li>
+      <li><a href="#cadastros" data-p="cadastros"><svg class="ico"><use href="#t-tag"/></svg>Categorias</a></li>
+      <li><a href="#backup" data-p="backup"><svg class="ico"><use href="#t-boia"/></svg>Backup</a></li>
+    </ul>
+    <div class="crumb"><span>Financeiro /</span><b id="crumb">Painel</b></div>
+  </div></nav>
+</header>
+
+<div class="main">
+  <!-- ===================== PAINEL ===================== -->
+  <section class="page" id="p-painel">
+    <div class="page-h"><div><span class="eyebrow">Painel</span><h1>Visão financeira</h1><p class="sub">Cartão, Pix e boleto num lugar só. A despesa por Pix ou boleto sai da conta quando você clica em Pagar; o cartão vai para a fatura.</p></div>
+      <label class="small muted">Mês <input type="month" id="pMes"></label></div>
+    <div id="pAviso"></div>
+    <div class="fin-kpis" id="pKpis"></div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="card-h"><div><h3>Receitas × despesas</h3><p>Pela data de cada lançamento (cada parcela do cartão no mês dela)</p></div></div><div class="card-b" id="gRxD"></div></div>
+      <div class="card"><div class="card-h"><div><h3>Despesas por forma</h3><p>Cartão, Pix e boleto mês a mês: sobe e desce</p></div></div><div class="card-b" id="gForma"></div></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="card-h"><div><h3>Despesas por categoria</h3><p id="gCatTit"></p></div></div><div class="card-b" id="gCat"></div></div>
+      <div class="card"><div class="card-h"><div><h3>Pessoal × empresarial</h3><p id="gNatTit"></p></div></div><div class="card-b" id="gNat"></div></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="card-h"><div><h3>Saldo nas contas</h3><p>No fim de cada mês</p></div></div><div class="card-b" id="gSaldo"></div></div>
+      <div class="card"><div class="card-h"><div><h3>Vencidos e próximos 15 dias</h3><p>Faturas do cartão e Pix/boletos agendados</p></div><a href="#pagar" data-ir="pagar" class="btn btn-o btn-sm">Ver tudo</a></div><div class="tbl-wrap" id="pProx"></div></div>
+    </div>
+    <div class="card mt"><div class="card-h"><div><h3>Comparativo com o mês anterior</h3><p>Receitas, despesas por forma e por categoria</p></div></div><div class="tbl-wrap" id="gComp"></div></div>
+  </section>
+
+  <!-- ===================== DESPESAS ===================== -->
+  <section class="page hidden" id="p-despesas">
+    <div class="page-h"><div><span class="eyebrow">Saídas</span><h1>Despesas</h1><p class="sub">Tudo o que você gasta: no cartão (com parcelas), no Pix ou no boleto.</p></div>
+      <button class="btn btn-p" id="novaDesp" type="button">+ Nova despesa</button></div>
+    <div class="info-grid" id="resumo-despesa"></div>
+    <div class="card mt"><div class="card-h"><h3>Lançamentos</h3><div class="row filtros" id="filtros-despesa"></div></div><div class="tbl-wrap" id="lista-despesa"></div></div>
+  </section>
+
+  <!-- ===================== RECEITAS ===================== -->
+  <section class="page hidden" id="p-receitas">
+    <div class="page-h"><div><span class="eyebrow">Entradas</span><h1>Receitas</h1><p class="sub">Comissões e outras entradas, por Pix ou boleto, lançadas por você ou importadas da nota fiscal.</p></div>
+      <div class="row"><button class="btn btn-o" id="impNota" type="button">📄 Importar nota de comissão (PDF)</button><button class="btn btn-p" id="novaRec" type="button">+ Nova receita</button></div></div>
+    <div class="info-grid" id="resumo-receita"></div>
+    <div class="card mt"><div class="card-h"><h3>Lançamentos</h3><div class="row filtros" id="filtros-receita"></div></div><div class="tbl-wrap" id="lista-receita"></div></div>
+  </section>
+
+  <!-- ===================== A PAGAR E RECEBER ===================== -->
+  <section class="page hidden" id="p-pagar">
+    <div class="page-h"><div><span class="eyebrow">Vencimentos</span><h1>A pagar e a receber</h1><p class="sub">Faturas do cartão já fechadas (as que ainda vão fechar ficam na aba Cartões), despesas por Pix ou boleto ainda não pagas e Pix/boletos com data futura (agendados).</p></div>
+      <div class="row"><button class="btn btn-o" id="prImportar" type="button">📄 Importar boletos (PDF)</button><button class="btn btn-o" id="novaRecPR" type="button">+ Receita</button><button class="btn btn-p" id="novaDespPR" type="button">+ Despesa</button></div></div>
+    <div class="info-grid" id="prResumo"></div>
+    <div class="card mt"><div class="card-h"><h3>Lista</h3></div><div class="tbl-wrap" id="prLista"></div></div>
+  </section>
+
+  <!-- ===================== CARTÕES ===================== -->
+  <section class="page hidden" id="p-cartoes">
+    <div class="page-h"><div><span class="eyebrow">Crédito</span><h1>Cartões de crédito</h1><p class="sub">Cada compra cai na fatura pelo dia do fechamento; parcelas vão uma para cada fatura seguinte. Importe a fatura em PDF junto com a planilha do controle de gastos.</p></div>
+      <div class="row"><button class="btn btn-o ad-btn" id="ktDash" type="button" title="Indicadores, gráficos, parcelas e alertas de todos os cartões">📊 Dashboard analítico</button><button class="btn btn-o" id="ktImportar" type="button">📄 Importar fatura (PDF)</button><button class="btn btn-o" id="ktPlanilha" type="button">🔎 Conferir com a planilha</button><button class="btn btn-p" id="ktNovo" type="button">+ Novo cartão</button></div></div>
+    <div id="ktLista"></div>
+    <div id="ktDetalhe"></div>
+  </section>
+
+  <!-- ===================== CARTÕES · DASHBOARD ANALÍTICO (11/12/2026) ===================== -->
+  <section class="page hidden" id="p-analise">
+    <div class="page-h"><div><span class="eyebrow">Crédito · análise</span><h1>📊 Dashboard analítico dos cartões</h1><p class="sub">Só leitura: tudo vem das compras, parcelas, faturas e pagamentos já lançados. Atualiza sozinho quando você lança, edita, exclui ou paga.</p></div>
+      <div class="row"><button class="btn btn-o" id="adVoltar" type="button">← Voltar aos cartões</button><button class="btn btn-o" id="adConfig" type="button">⚙ Alertas</button></div></div>
+    <div id="adConteudo"></div>
+  </section>
+
+  <!-- ===================== CONTAS ===================== -->
+  <section class="page hidden" id="p-contas">
+    <div class="page-h"><div><span class="eyebrow">Banco</span><h1>Contas</h1><p class="sub">Saldo = saldo inicial + receitas − Pix e boletos − faturas pagas ± transferências entre contas.</p></div>
+      <div class="row"><button class="btn btn-o" id="ccTransf" type="button">⇄ Transferir entre contas</button><button class="btn btn-p" id="ccNova" type="button">+ Nova conta</button></div></div>
+    <div class="card"><div class="card-h"><h3>Contas</h3></div><div class="tbl-wrap" id="ccLista"></div></div>
+    <div id="ccExtrato"></div>
+  </section>
+
+  <!-- ===================== FUNDO DE RESERVA (11/12/2026) ===================== -->
+  <section class="page hidden" id="p-reserva">
+    <div class="page-h"><div><span class="eyebrow">Reserva</span><h1>Fundo de reserva</h1><p class="sub">Dinheiro guardado no CDB do Santander. Aplicar e resgatar são transferências com a conta do banco (não contam como despesa nem receita). O rendimento vem do saldo que você digita, igual ao do app do banco.</p></div>
+      <div class="row" id="rvBotoes"></div></div>
+    <div id="rvConteudo"></div>
+  </section>
+
+  <!-- ===================== RELATÓRIOS ===================== -->
+  <section class="page hidden" id="p-relatorios">
+    <div class="page-h"><div><span class="eyebrow">Análise</span><h1>Relatórios</h1><p class="sub">Escolha o relatório e os filtros. Exporte para Excel, CSV ou PDF (o PDF sai no papel timbrado: na janela de impressão, escolha "Salvar como PDF").</p></div>
+      <div class="row"><button class="btn btn-o" id="rlCsv" type="button">⬇ CSV</button><button class="btn btn-o" id="rlXlsx" type="button">⬇ Excel</button><button class="btn btn-p" id="rlPdf" type="button">🖨 PDF / Imprimir</button></div></div>
+    <div class="card"><div class="card-b"><div class="row filtros" id="rlFiltros"></div></div></div>
+    <div class="card mt rel-impresso"><div class="card-b" id="rlTitulo"></div><div class="tbl-wrap" id="rlTabela"></div></div>
+  </section>
+
+  <!-- ===================== CATEGORIAS ===================== -->
+  <section class="page hidden" id="p-cadastros">
+    <div class="page-h"><div><span class="eyebrow">Cadastros</span><h1>Categorias</h1><p class="sub">Lista simples. Renomear vale para todos os lançamentos; desativar só tira das opções, sem mexer no que já foi lançado.</p></div></div>
+    <div class="grid g2">
+      <div class="card"><div class="card-h"><h3>Categorias de despesa</h3><button class="btn btn-o btn-sm" id="catNovaDesp" type="button">+ Nova</button></div><div class="tbl-wrap" id="catDesp"></div></div>
+      <div class="card"><div class="card-h"><h3>Categorias de receita</h3><button class="btn btn-o btn-sm" id="catNovaRec" type="button">+ Nova</button></div><div class="tbl-wrap" id="catRec"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== BACKUP ===================== -->
+  <section class="page hidden" id="p-backup">
+    <div class="page-h"><div><span class="eyebrow">Segurança</span><h1>Backup e segurança dos dados</h1><p class="sub">Os dados ficam no banco local deste navegador e, com a pasta ligada, em "financeiro/financeiro_dados.json" no OneDrive, com uma cópia por dia em "financeiro/backups".</p></div></div>
+    <div class="card"><div class="card-b pt" id="bkInfo"></div></div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="card-h"><div><h3>Backup completo</h3><p>Arquivo .json com os dados e também os documentos guardados (notas, faturas, boletos e planilhas), com verificação de integridade, gravado na pasta "financeiro/backups". Fica só o último: o anterior é apagado</p></div></div><div class="card-b row"><button class="btn btn-p" id="bkBaixar">Baixar backup</button><button class="btn btn-o" id="bkRestaurar">Restaurar backup</button></div></div>
+      <div class="card"><div class="card-h"><div><h3>Pasta automática</h3><p>Grava "financeiro/financeiro_dados.json" a cada alteração (Chrome/Edge no computador)</p></div></div><div class="card-b row"><button class="btn btn-o" id="bkPasta">Escolher pasta</button><button class="btn btn-o" id="bkSincronizar">Gravar agora</button></div></div>
+    </div>
+    <div class="card mt"><div class="card-h"><div><h3>Documentos guardados</h3><p>Cópia de tudo o que foi importado: notas, faturas, boletos e planilhas. Com a pasta ligada, também ficam no OneDrive, dentro de "financeiro"</p></div><div class="row"><button class="btn btn-o" id="bkDocsFaltam" type="button" title="Escolha vários PDFs de uma vez: o sistema descobre de qual nota, fatura ou boleto é cada um">📄 Guardar os PDFs que faltam</button></div></div><div class="card-b" id="bkDocsInfo"></div><div class="tbl-wrap" id="bkDocs" style="max-height:420px"></div></div>
+    <div class="card mt"><div class="card-h"><div><h3>Apagar todos os movimentos</h3><p>Apaga lançamentos, transferências e pagamentos de fatura, para recomeçar. Contas, cartões e categorias ficam. Baixa um backup antes, e tudo vai para a Lixeira.</p></div></div><div class="card-b row"><button class="btn btn-danger" id="bkApagar">🗑️ Apagar todos os movimentos</button><button class="btn btn-o" id="bkDesfazer">↩ Desfazer o último apagar</button></div></div>
+    <div class="card mt"><div class="card-h"><div><h3>Lixeira</h3><p>Lançamentos e transferências excluídos. Nada é apagado de verdade.</p></div></div><div class="tbl-wrap" id="bkLixeira" style="max-height:420px"></div></div>
+    <div class="card mt"><div class="card-h"><div><h3>Histórico de alterações (auditoria)</h3><p>Tudo o que foi criado, alterado, pago, excluído ou restaurado (últimas 500)</p></div></div><div class="tbl-wrap" id="bkHistorico" style="max-height:420px"></div></div>
+  </section>
+</div>
+
+<footer class="rodape"><span>Financeiro · Schibelgs Representações · inspirado no Actual Budget (MIT) — veja CREDITOS.md</span><span>Os dados ficam neste computador</span></footer>
+
+<button class="fab" id="fabRapido" type="button" aria-label="Despesa rápida" title="Despesa rápida">⚡</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../capa/js/pasta-sistemas.js"></script>
+<!-- 21/12/2026: OneDrive pela internet (iPhone). No computador não faz nada. -->
+<script src="../capa/js/onedrive-config.js"></script>
+<script src="../capa/js/onedrive-nuvem.js"></script>
+<script src="bibliotecas/xlsx.min.js"></script>
+<script src="../capa/js/busca-inteligente.js"></script>
+<script src="js/util.js"></script>
+<script src="js/database.js"></script>
+<script src="js/regras.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/lancamentos.js"></script>
+<script src="js/cartoes.js"></script>
+<script src="js/cartoes-analise.js"></script>
+<script src="js/contas.js"></script>
+<script src="js/reserva.js"></script>
+<script src="js/cadastros.js"></script>
+<script src="js/painel.js"></script>
+<script src="js/relatorios.js"></script>
+<script src="js/importar-fatura.js"></script>
+<script src="js/importar-nota.js"></script>
+<script src="js/nota-copia.js"></script>
+<script src="js/fatura-copia.js"></script>
+<script src="js/documentos.js"></script>
+<script src="js/boletos.js"></script>
+<script src="js/conferir-planilha.js"></script>
+<script src="js/sincronia.js"></script>
+<script src="js/pasta.js"></script>
+<script>if ('serviceWorker' in navigator && /^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+<script src="js/app.js"></script>
+<!-- papel timbrado da Schibelgs em toda impressão / PDF / relatório Excel -->
+<script src="../capa/js/timbrado.js"></script>
+<script src="../capa/js/planilha-timbrada.js"></script>
+<!-- aviso "✓ Item salvo" a cada modificação gravada -->
+<script src="../capa/js/item-salvo.js"></script>
+</body>
+</html>
