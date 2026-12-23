@@ -498,9 +498,117 @@
       showToast(`Médicos sincronizados: ${resumo.novos} novos, ${resumo.atualizados} atualizados${propagar ? `, ${fichas} fichas ajustadas` : ''}.`);
     }
 
+    /* ---------- cadastro individual (23/12/2026, pedido do usuário) ----------
+       Mesma base da planilha: a sincronização continua atualizando pelo CRM
+       e mantém os médicos cadastrados aqui que não estiverem no arquivo. */
+    function validarNovoMedico(raw) {
+      const erros = {};
+      const rec = normalizarMedicoRegistro(raw);
+      if (!rec.crm) erros.crm = 'Informe o CRM (só números).';
+      else {
+        const existente = buscarMedicoPorCrm(rec.crm);
+        if (existente) erros.crm = `CRM já cadastrado para ${existente.nome}.`;
+      }
+      if (!rec.nome) erros.nome = 'Informe o nome do médico.';
+      const tel = onlyDigits(raw.telefone);
+      if (String(raw.telefone || '').trim() && tel.length !== 10 && tel.length !== 11) erros.telefone = 'Informe o DDD e o número (10 ou 11 dígitos).';
+      if (!validarEmail(rec.email)) erros.email = 'E-mail inválido.';
+      return { rec, erros };
+    }
+
+    function abrirModalNovoMedico({ daFicha = false } = {}) {
+      const ficha = daFicha ? (state.isEditing ? state.draft : getSelectedPatient()) : null;
+      // Aproveita o que já está na ficha, se esse médico ainda não estiver na base
+      const naBase = ficha && (buscarMedicoPorCrm(ficha.crm_medico) || (!onlyDigits(ficha.crm_medico) && buscarMedicoPorNome(ficha.medico)));
+      const ini = ficha && !naBase ? { crm: onlyDigits(ficha.crm_medico), nome: toUpperPT(ficha.medico || '') } : { crm: '', nome: '' };
+      const especialidades = [...new Set(state.medicos.map(m => m.especialidade).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      const campo = (id, rotulo, attrs = '') => `
+        <div class="field-group">
+          <label class="field-label" for="novoMed_${id}"><span>${rotulo}</span></label>
+          <input type="text" id="novoMed_${id}" class="field-input" autocomplete="off" ${attrs} />
+          <div id="novoMedErro_${id}" class="field-error-msg" role="alert"></div>
+        </div>`;
+      const CAMPOS = ['crm', 'nome', 'especialidade', 'telefone', 'email'];
+      let salvando = false, nomeRepetidoAceito = '';
+
+      const salvar = async () => {
+        if (salvando) return;
+        const raw = Object.fromEntries(CAMPOS.map(k => [k, document.getElementById(`novoMed_${k}`).value]));
+        const { rec, erros } = validarNovoMedico(raw);
+        const chave = `${rec.crm}|${rec.nome}`;
+        if (!Object.keys(erros).length && nomeRepetidoAceito !== chave) {
+          const igual = state.medicos.find(m => stripAccents(m.nome) === stripAccents(rec.nome));
+          if (igual) {
+            erros.nome = `Já existe com o CRM ${igual.crm}. Se for outro médico, clique em Cadastrar de novo.`;
+            nomeRepetidoAceito = chave;
+          }
+        }
+        for (const k of CAMPOS) {
+          document.getElementById(`novoMedErro_${k}`).textContent = erros[k] || '';
+          document.getElementById(`novoMed_${k}`).classList.toggle('invalido', Boolean(erros[k]));
+        }
+        const primeiro = CAMPOS.find(k => erros[k]);
+        if (primeiro) { document.getElementById(`novoMed_${primeiro}`).focus(); return; }
+        salvando = true;
+        closeModal();
+        await cadastrarMedico(rec, { usarNaFicha: daFicha && state.isEditing });
+      };
+
+      openModal({
+        title: 'Novo médico',
+        bodyHTML: `
+          <div class="fields-row">
+            ${campo('crm', 'CRM *', `inputmode="numeric" maxlength="15" value="${escapeHTML(ini.crm)}"`)}
+            ${campo('nome', 'Nome do médico *', `style="text-transform:uppercase" value="${escapeHTML(ini.nome)}"`)}
+          </div>
+          <div class="fields-row cols-1">
+            ${campo('especialidade', 'Especialidade', 'style="text-transform:uppercase" list="novoMedEspecialidades"')}
+            <datalist id="novoMedEspecialidades">${especialidades.map(e => `<option value="${escapeHTML(e)}"></option>`).join('')}</datalist>
+          </div>
+          <div class="fields-row">
+            ${campo('telefone', 'Telefone', 'inputmode="tel" maxlength="20" placeholder="(77) 99999-9999"')}
+            ${campo('email', 'E-mail', 'inputmode="email"')}
+          </div>`,
+        buttons: [
+          { label: 'Cadastrar médico', className: 'btn-primario', onClick: salvar },
+          { label: 'Cancelar', className: 'btn-secundario', onClick: () => closeModal() }
+        ]
+      });
+      for (const k of CAMPOS) {
+        document.getElementById(`novoMed_${k}`).addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); salvar(); }
+        });
+      }
+    }
+
+    async function cadastrarMedico(rec, { usarNaFicha = false } = {}) {
+      pushUndoSnapshot(`Novo médico: ${rec.nome}`, { includeMedicos: true });
+      state.medicos = [...state.medicos, rec].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+      state.medicosMeta = { ...state.medicosMeta, total: state.medicos.length };
+      addHistoryEntries([{ paciente: 'BASE DE MÉDICOS', campo: 'NOVO MÉDICO', antigo: '(vazio)', novo: `${rec.nome} · CRM ${rec.crm}` }]);
+      persistToBrowser();
+
+      if (usarNaFicha && state.isEditing && state.draft) {
+        state.draft.medico = rec.nome;
+        state.draft.crm_medico = rec.crm;
+        const iMed = document.getElementById('input_medico'), iCrm = document.getElementById('input_crm_medico');
+        if (iMed) iMed.value = rec.nome;
+        if (iCrm) iCrm.value = rec.crm;
+        atualizarValidacaoVisualCampos();
+      }
+      atualizarMedicoInfo();
+      updateStatusSaved();
+      const gravou = await writePatientsToFolder(true);
+      renderSummaryStats();
+      if (!state.isEditing) renderDetailPane();
+      else if (hasPendingChanges()) updateStatusUnsaved(); // a ficha aberta continua sem salvar
+      showToast(`Médico cadastrado: ${rec.nome} (CRM ${rec.crm}).${usarNaFicha ? ' Já está na ficha; salve a ficha para confirmar.' : ''}${state.dirHandle && !gravou ? ' Atenção: não consegui gravar na pasta, ficou só neste navegador.' : ''}`);
+    }
+
     /* ---------- pasta local ---------- */
     async function writeMedicosToFolder() {
       if (!state.dirHandle || !state.medicos.length) return false;
+      if (state.medicosPastaLida !== state.dirHandle) await juntarMedicosDaPasta(state.dirHandle);
       try {
         const fh = await state.dirHandle.getFileHandle(ARQ.MEDICOS, { create: true });
         const w = await fh.createWritable();
@@ -523,17 +631,24 @@
       } catch { return null; }
     }
 
-    async function carregarMedicosDaPastaSeVazio(handle) {
-      if (state.medicos.length) return;
+    /* 23/12/2026: junta os médicos da pasta que faltam neste navegador (chave: CRM).
+       Sem isso, um médico cadastrado em um computador seria apagado do arquivo
+       quando outro computador, com a lista antiga, gravasse por cima. */
+    async function juntarMedicosDaPasta(handle) {
       const r = await readMedicosFromFolder(handle);
-      if (r && r.lista.length) {
-        state.medicos = r.lista;
-        state.medicosMeta = r.meta || {};
-        persistToBrowser();
-        renderSummaryStats();
-        renderDetailPane();
-        showToast(`Base de médicos carregada da pasta (${r.lista.length}).`);
-      }
+      if (!r) return;
+      state.medicosPastaLida = handle;
+      const crms = new Set(state.medicos.map(m => m.crm));
+      const faltam = r.lista.filter(m => !crms.has(m.crm));
+      if (!faltam.length) return;
+      const vazia = !state.medicos.length;
+      state.medicos = [...state.medicos, ...faltam].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+      state.medicosMeta = { ...(vazia ? r.meta : state.medicosMeta), total: state.medicos.length };
+      // Grava só os médicos: persistToBrowser() mudaria a data usada na conferência de pacientes
+      safeSetLocalStorage(STORAGE_KEYS.MEDICOS, JSON.stringify({ meta: state.medicosMeta, lista: state.medicos }));
+      renderSummaryStats();
+      if (state.isEditing) atualizarMedicoInfo(); else renderDetailPane();
+      showToast(vazia ? `Base de médicos carregada da pasta (${faltam.length}).` : `Médicos novos carregados da pasta: ${faltam.length}.`);
     }
 
     /* ==========================================================
@@ -1445,7 +1560,7 @@
         if (h) {
           state.dirHandle = h;
           updateFolderUI('Pasta restaurada. Permissão será solicitada ao gravar.');
-          await carregarMedicosDaPastaSeVazio(h);
+          await juntarMedicosDaPasta(h);
           const existing = await readPatientsFromFolder(h, false);
           if (existing && existing.length && state.patients.length === 0) {
             state.patients = existing;
@@ -1495,6 +1610,7 @@
         });
         return;
       }
+      if (state.medicosPastaLida !== state.dirHandle) await juntarMedicosDaPasta(state.dirHandle);
       let arquivo = null, pasta = null;
       try {
         await migrarNomesAntigos(state.dirHandle);
@@ -1635,6 +1751,7 @@
       document.getElementById('cfgVoltar').addEventListener('click', () => document.body.classList.remove('ver-config'));
 
       // Base de médicos
+      document.getElementById('btnNovoMedico').addEventListener('click', () => abrirModalNovoMedico());
       document.getElementById('btnSyncMedicos').addEventListener('click', abrirModalSincronizarMedicos);
       document.getElementById('hiddenMedicosInput').addEventListener('change', async (e) => {
         const f = e.target.files[0];

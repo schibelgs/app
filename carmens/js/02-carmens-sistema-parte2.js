@@ -467,7 +467,7 @@
         state.pastasOk = new Set();
         await saveDirHandleToIDB(handle);
         updateFolderUI();
-        await carregarMedicosDaPastaSeVazio(handle);
+        await juntarMedicosDaPasta(handle);
         const existing = await readPatientsFromFolder(handle, false);
         if (existing && Array.isArray(existing)) {
           if (JSON.stringify(state.patients) !== JSON.stringify(existing)) {
@@ -961,7 +961,10 @@
           <article class="ficha-section">
             <h3 class="section-title">
               <span>5. Atendimento</span>
-              <button type="button" class="btn-secundario btn-mini" data-acao="sync-medicos" title="Enviar a planilha de médicos e sincronizar a base" style="text-transform:none; letter-spacing:0; font-weight:500;">Sincronizar médicos</button>
+              <span class="btn-doc-grupo">
+                <button type="button" class="btn-secundario btn-mini" data-acao="novo-medico" title="Cadastrar um médico na base, sem planilha" style="font-weight:500;">+ Novo médico</button>
+                <button type="button" class="btn-secundario btn-mini" data-acao="sync-medicos" title="Enviar a planilha de médicos e sincronizar a base" style="font-weight:500;">Sincronizar médicos</button>
+              </span>
             </h3>
             <div class="fields-row cols-3">
               ${renderFieldHTML('crm_medico', 'CRM do médico', current.crm_medico, { placeholder: 'DIGITE O CRM OU O NOME', maxLength: 15 })}
@@ -1130,7 +1133,7 @@
     function bindMedicoAutocomplete() {
       const campos = ['input_crm_medico', 'input_medico'].map(id => document.getElementById(id)).filter(Boolean);
       if (!campos.length) return;
-      const todos = listaMedicosBusca();
+      let todos = listaMedicosBusca();
       const destacar = (txt, q) => {
         const t = escapeHTML(txt);
         if (!q) return t;
@@ -1160,9 +1163,9 @@
           const qd = onlyDigits(bruto);
           itens = BUSCA.registros(todos, bruto, m => [m.nome, m.crm, m.esp].join(' ')).slice(0, 300);
           if (!todos.length) {
-            box.innerHTML = '<div class="med-ac-vazio">Nenhum médico na base ainda. Use <b>Sincronizar médicos</b> em Configurações.</div>';
+            box.innerHTML = '<div class="med-ac-vazio">Nenhum médico na base ainda. Use <b>+ Novo médico</b> ou <b>Sincronizar médicos</b>.</div>';
           } else if (!itens.length) {
-            box.innerHTML = `<div class="med-ac-vazio">Nenhum médico encontrado para "<b>${escapeHTML(bruto)}</b>".</div>`;
+            box.innerHTML = `<div class="med-ac-vazio">Nenhum médico encontrado para "<b>${escapeHTML(bruto)}</b>". Use <b>+ Novo médico</b> para cadastrar.</div>`;
           } else {
             box.innerHTML = `<div class="med-ac-topo">${itens.length}${itens.length === 300 ? '+' : ''} ${itens.length === 1 ? 'médico' : 'médicos'} · ↑↓ para navegar, Enter para escolher</div>`
               + itens.map((m, i) => `<button type="button" class="med-ac-item" data-i="${i}" role="option">
@@ -1189,7 +1192,7 @@
 
         /* ao clicar no campo: mostra todos e seleciona o texto (digitar já substitui) */
         let recemFocado = false;
-        inp.addEventListener('focus', () => { recemFocado = true; desenhar(true); setTimeout(() => inp.select(), 0); });
+        inp.addEventListener('focus', () => { recemFocado = true; todos = listaMedicosBusca(); /* inclui médico cadastrado durante a edição */ desenhar(true); setTimeout(() => inp.select(), 0); });
         inp.addEventListener('mouseup', (e) => { if (recemFocado) { e.preventDefault(); recemFocado = false; } }); /* mantém o texto selecionado após o clique */
         inp.addEventListener('input', () => desenhar());
         inp.addEventListener('keydown', (e) => {
@@ -1222,6 +1225,9 @@
 
       bindDocumentosEvents();
 
+      document.querySelectorAll('[data-acao="novo-medico"]').forEach((btn) => {
+        btn.addEventListener('click', () => abrirModalNovoMedico({ daFicha: true }));
+      });
       document.querySelectorAll('[data-acao="sync-medicos"]').forEach((btn) => {
         btn.addEventListener('click', abrirModalSincronizarMedicos);
       });
